@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/28.svg" alt="28 · Codebase Assistant" width="100%"></p>
+
 # 28 · Code RAG — Codebase Q&A Assistant — Senior System Design
 
 > **RAG pattern: Code RAG (structure-aware retrieval).** Code isn't prose. "Where do we validate JWTs and who calls it?" needs **symbol definitions, call graphs and cross-file references**, not similar-looking paragraphs. This system indexes repos with parsers, combining syntax trees, a symbol graph, embeddings and keyword search, and keeps the index fresh on every commit.

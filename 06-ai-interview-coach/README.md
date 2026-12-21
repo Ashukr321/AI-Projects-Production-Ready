@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/06.svg" alt="06 · AI Interview Coach" width="100%"></p>
+
 # 06 · AI Mock Interview Coach (Multi-Agent) — System Design
 
 ## 1. Problem
@@ -56,11 +58,32 @@ flowchart LR
 | Question bank | Seed questions per role and round, so the interviewer doesn't drift and coverage stays balanced |
 
 **State machine**
+<!-- archify:06-session-states -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/06-session-states-dark.svg">
+  <img src="../diagrams/svg/06-session-states-light.svg" alt="Interview session state machine: Setup → Ask → Wait for answer → Evaluate → Wrap up → Report">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```
 SETUP → ASK → WAIT_ANSWER → EVALUATE → { FOLLOW_UP | NEXT_QUESTION | WRAP_UP } → REPORT
 ```
 
+</details>
+<!-- /archify:06-session-states -->
+
 ## 6. Turn flow (with latency hiding)
+<!-- archify:06-turn-flow -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/06-turn-flow-dark.svg">
+  <img src="../diagrams/svg/06-turn-flow-light.svg" alt="Turn flow (with latency hiding): Answer submitted → Score + draft next → Follow-up needed? → Stream question → Persist turn">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```mermaid
 sequenceDiagram
   Client->>Orchestrator: answer:submit
@@ -77,6 +100,9 @@ sequenceDiagram
   Orchestrator->>Redis: update live state
   Orchestrator->>Mongo: persist turn
 ```
+
+</details>
+<!-- /archify:06-turn-flow -->
 
 ## 7. Deep dives
 **Why multiple agents instead of one big prompt**

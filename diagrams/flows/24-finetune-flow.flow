@@ -1,0 +1,16 @@
+title: Fine-tune → eval → canary
+page: 24-llm-finetuning-serving-platform
+replaces: fine-tune(base, dataset@v3, config)
+
+job       start     Fine-tune job     | base, dataset, config
+gpu       waiting   GPUs scheduled    | gang 4×GPU, batch
+train     active    Train             | checkpoint every 500 steps
+register  active    Register adapter  | + lineage
+eval      decision  Eval              | no regression > 2%
+canary    active    Canary 5%         | split traffic
+ramp      success   Ramp up           | metrics OK
+rollback  failure   Auto-rollback     | regression
+
+main: job gpu train register eval canary ramp
+train > gpu : preempted · resume [dashed]
+canary > rollback : regression

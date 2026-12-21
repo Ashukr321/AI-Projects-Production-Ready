@@ -1,0 +1,16 @@
+title: Interview session state machine
+page: 06-ai-interview-coach
+replaces: SETUP → ASK → WAIT_ANSWER
+
+setup     start     Setup            | role, round
+ask       active    Ask              | interviewer question
+wait      waiting   Wait for answer
+evaluate  decision  Evaluate         | rubric scores
+wrap      active    Wrap up
+report    success   Report           | coach agent
+followup  active    Follow-up
+
+main: setup ask wait evaluate wrap report
+evaluate > followup : follow-up needed
+followup > wait : ask follow-up
+evaluate > ask : next question [dashed]

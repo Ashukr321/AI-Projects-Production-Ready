@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/25.svg" alt="25 · Legal Research Assistant" width="100%"></p>
+
 # 25 · Agentic RAG — Legal Research Assistant — Senior System Design
 
 > **RAG pattern: Agentic / multi-hop RAG.** Basic RAG does one retrieval and then answers. Legal questions need **several dependent lookups**: find the statute, then the cases interpreting it, then check whether those cases were overruled, then compare jurisdictions. Here an agent plans the retrievals, runs them iteratively with tools, and stops when the evidence is sufficient.
@@ -51,6 +53,15 @@ flowchart LR
 | Citation validator | Every citation in the memo must exist in the scratchpad evidence, be valid law, and match the quoted text |
 
 ## 6. Flow
+<!-- archify:25-research-flow -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/25-research-flow-dark.svg">
+  <img src="../diagrams/svg/25-research-flow-light.svg" alt="Research flow: Question → Plan → Search → Check treatment → Sufficient? → Validate citations → Memo">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```mermaid
 sequenceDiagram
   Lawyer->>Agent: question + jurisdiction
@@ -65,6 +76,9 @@ sequenceDiagram
   Validator-->>Agent: drop overruled/missing
   Agent->>MemoWriter: evidence → memo with pinpoint cites
 ```
+
+</details>
+<!-- /archify:25-research-flow -->
 
 ## 7. Deep dives
 1. **When to stop.** A sufficiency check after each hop ("are all sub-questions answered with ≥ 2 authorities?"), plus a hard step and token budget. Infinite searching is the default failure of agentic RAG.

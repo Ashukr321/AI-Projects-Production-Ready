@@ -1,0 +1,12 @@
+title: Query flow
+page: 02-chat-with-docs-rag
+replaces: POST /chats/:id/messages (SSE)
+
+ask       start    Question sent     | SSE stream
+rewrite   active   Rewrite query     | history-aware
+retrieve  active   Hybrid retrieval  | vector + BM25
+rerank    active   Merge + rerank    | RRF → top 6
+generate  active   Generate answer   | numbered chunks
+saved     success  Stream + save     | citations · chunk ids
+
+main: ask rewrite retrieve rerank generate saved

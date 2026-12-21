@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/03.svg" alt="03 · AI Customer Support Agent" width="100%"></p>
+
 # 03 · AI Customer Support Agent — System Design
 
 ## 1. Problem
@@ -56,6 +58,15 @@ flowchart LR
 | Intent/sentiment classifier | A small, fast model that flags anger, legal threats or VIP customers so they escalate early |
 
 ## 6. Agent loop flow
+<!-- archify:03-agent-loop -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/03-agent-loop-dark.svg">
+  <img src="../diagrams/svg/03-agent-loop-light.svg" alt="Agent loop flow: Customer message → LLM picks next step → Run tool → Tool result → Final answer">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```mermaid
 sequenceDiagram
   Customer->>Gateway: "Where is order 123?"
@@ -70,6 +81,9 @@ sequenceDiagram
   LLM-->>Orchestrator: final text (stream)
   Orchestrator-->>Customer: "Shipped, arriving Friday"
 ```
+
+</details>
+<!-- /archify:03-agent-loop -->
 
 ## 7. Deep dives
 **Safety of actions**

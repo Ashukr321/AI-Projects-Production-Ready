@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/10.svg" alt="10 · Invoice &amp; Receipt Extractor" width="100%"></p>
+
 # 10 · AI Invoice & Receipt Extractor (Document AI) — System Design
 
 ## 1. Problem
@@ -54,6 +56,15 @@ flowchart LR
 | Sync workers | OAuth to accounting tools, idempotent pushes, retries |
 
 ## 6. Flow
+<!-- archify:10-extraction-flow -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/10-extraction-flow-dark.svg">
+  <img src="../diagrams/svg/10-extraction-flow-light.svg" alt="Extraction flow: Upload invoice → Queued → Preprocess → Extract JSON → Validate → Ready">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```mermaid
 sequenceDiagram
   User->>API: upload invoice.pdf
@@ -68,6 +79,9 @@ sequenceDiagram
     Worker->>ReviewQueue: needs_review (highlight fields)
   end
 ```
+
+</details>
+<!-- /archify:10-extraction-flow -->
 
 ## 7. Deep dives
 - **Trust in code, not the model:** money fields must pass the arithmetic checks. The LLM's own confidence is only one signal, and the validator is what gates auto-approval.

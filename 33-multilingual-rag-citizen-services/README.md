@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/33.svg" alt="33 · Citizen Services Helpdesk" width="100%"></p>
+
 # 33 · Multilingual RAG — Citizen Services Helpdesk (Indian Languages) — Senior System Design
 
 > **RAG pattern: Cross-lingual RAG.** Government scheme documents are mostly in English and Hindi, but citizens ask in Tamil, Marathi, Bengali, Hinglish, by voice and on WhatsApp. The system must **retrieve across languages** (a Tamil question matched to an English document) and **answer in the user's language and script**, on low-end phones with poor connectivity.

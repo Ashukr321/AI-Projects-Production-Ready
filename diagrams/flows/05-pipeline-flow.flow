@@ -1,0 +1,12 @@
+title: Pipeline flow
+page: 05-ai-meeting-summarizer
+replaces: Client->>API: presign
+
+upload     start    Upload             | presigned parts
+created    active   Object created     | storage event
+audio      active   Extract audio      | ffmpeg → audio.opus
+stt        active   Transcribe         | segments in parallel + speakers
+summarize  active   Summarize ∥ embed  | map-reduce summary, embed chunks
+done       success  Done               | SSE progress
+
+main: upload created audio stt summarize done

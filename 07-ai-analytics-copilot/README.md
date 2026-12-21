@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/07.svg" alt="07 · AI Analytics Copilot" width="100%"></p>
+
 # 07 · AI Analytics Copilot (Text-to-Query) — System Design
 
 ## 1. Problem
@@ -54,6 +56,15 @@ flowchart LR
 | Chart picker and narrator | Looks at the result's shape (time series → line chart, category + measure → bar chart) and writes a one-paragraph explanation |
 
 ## 6. Flow
+<!-- archify:07-query-flow -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/07-query-flow-dark.svg">
+  <img src="../diagrams/svg/07-query-flow-light.svg" alt="Question to answer: Question → Retrieve schema → Generate query → Validate → Run on replica → Chart + narrative → Answer">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```mermaid
 sequenceDiagram
   User->>QS: "top 5 products by revenue this month"
@@ -68,6 +79,9 @@ sequenceDiagram
   QS->>LLM: chart type + narrative
   QS-->>User: SQL, table, chart, text
 ```
+
+</details>
+<!-- /archify:07-query-flow -->
 
 ## 7. Deep dives
 **Safety in layers (never trust the generated query)**

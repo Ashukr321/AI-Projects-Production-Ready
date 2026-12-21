@@ -1,0 +1,14 @@
+title: Research flow
+page: 25-agentic-rag-legal-research
+replaces: question + jurisdiction
+
+q         start     Question            | + jurisdiction
+plan      active    Plan                | 4 sub-questions
+search    active    Search              | statutes · cases · firm
+graph     active    Check treatment     | citing cases
+pad       decision  Sufficient?         | evidence + gaps
+validate  active    Validate citations  | drop overruled
+memo      success   Memo                | pinpoint cites
+
+main: q plan search graph pad validate memo
+pad > search : gaps · until budget [dashed]

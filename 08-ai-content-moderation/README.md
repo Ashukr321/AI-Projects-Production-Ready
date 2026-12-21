@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/08.svg" alt="08 · AI Content Moderation" width="100%"></p>
+
 # 08 · AI Content Moderation Service — System Design
 
 ## 1. Problem
@@ -52,6 +54,15 @@ flowchart LR
 | Appeals | The user disputes, a different reviewer decides, and the decision may be overturned. The result is tracked as a quality metric | |
 
 ## 6. Flow
+<!-- archify:08-moderation-flow -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/08-moderation-flow-dark.svg">
+  <img src="../diagrams/svg/08-moderation-flow-light.svg" alt="Moderation cascade: Moderate request → L1 rules → L2 classifier → L3 LLM judge → Final decision">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```mermaid
 sequenceDiagram
   Platform->>Gateway: POST /moderate {text, userId, context}
@@ -70,6 +81,9 @@ sequenceDiagram
     end
   end
 ```
+
+</details>
+<!-- /archify:08-moderation-flow -->
 
 ## 7. Deep dives
 **Grey band thresholds**

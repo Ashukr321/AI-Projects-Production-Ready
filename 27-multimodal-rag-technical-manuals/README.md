@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/27.svg" alt="27 · Field Technician Assistant" width="100%"></p>
+
 # 27 · Multimodal RAG — Field Technician Assistant — Senior System Design
 
 > **RAG pattern: Multimodal RAG (text + images + tables + diagrams).** Equipment manuals hold the answer in **wiring diagrams, exploded part drawings, torque tables and photos**, not in paragraphs. A technician on site snaps a photo of a machine panel and asks "which fuse do I replace?" The system has to retrieve across images and tables, not only text.

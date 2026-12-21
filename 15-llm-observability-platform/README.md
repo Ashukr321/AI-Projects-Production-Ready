@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/15.svg" alt="15 · LLM Observability Platform" width="100%"></p>
+
 # 15 · LLM Observability & Prompt Management Platform — System Design
 
 ## 1. Problem
@@ -53,6 +55,15 @@ flowchart LR
 | Eval runner | Runs dataset × prompt version, scores with LLM-judge and rule scorers, compares with the baseline. Can block a "promote to prod" |
 
 ## 6. Ingestion flow
+<!-- archify:15-ingestion-flow -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/15-ingestion-flow-dark.svg">
+  <img src="../diagrams/svg/15-ingestion-flow-light.svg" alt="Ingestion flow: LLM call → Provider → Buffer span → Batch POST → Stream → Stored">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```mermaid
 sequenceDiagram
   App->>SDK: client.messages.create(...)
@@ -64,6 +75,9 @@ sequenceDiagram
   Processor->>ClickHouse: insert batch
   Processor->>ObjectStore: payload (if sampled)
 ```
+
+</details>
+<!-- /archify:15-ingestion-flow -->
 
 ## 7. Deep dives
 - **Zero-impact SDK:** the customer's LLM call never waits for tracing. Bounded buffer, background flush, fail-silent, flush on shutdown.

@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/30.svg" alt="30 · Lecture Video Search" width="100%"></p>
+
 # 30 · Video RAG — Search Inside a Video Library — Senior System Design
 
 > **RAG pattern: Video / temporal multimodal RAG.** An ed-tech or enterprise video library (lectures, trainings, all-hands) where users ask "where does the professor explain backpropagation with the whiteboard diagram?" The answer is **a timestamped clip**. Retrieval combines speech (transcript), what's on screen (slides, whiteboard, code) and the scene structure.

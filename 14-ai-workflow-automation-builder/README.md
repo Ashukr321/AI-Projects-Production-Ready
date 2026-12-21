@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/14.svg" alt="14 · Workflow Automation Builder" width="100%"></p>
+
 # 14 · AI Workflow Automation Builder — System Design
 
 ## 1. Problem
@@ -53,6 +55,15 @@ flowchart LR
 | AI step executor | Prompt template + inputs → LLM. Optional JSON schema output. Token cost charged to the tenant |
 
 ## 6. Run flow
+<!-- archify:14-run-flow -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/14-run-flow-dark.svg">
+  <img src="../diagrams/svg/14-run-flow-light.svg" alt="Run flow: Trigger event → Run created → Task queued → Execute step → Step completed → Schedule next">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```mermaid
 sequenceDiagram
   Trigger->>Engine: event(eventId) → start run (dedupe)
@@ -64,6 +75,9 @@ sequenceDiagram
   Engine->>RunStore: append event; schedule next nodes
   Note over Engine,Worker: crash anywhere → resume from the last recorded event
 ```
+
+</details>
+<!-- /archify:14-run-flow -->
 
 ## 7. Deep dives
 - **Durability:** run state is an append-only event log. Resuming means replaying events and scheduling whatever isn't finished. (Equivalent to using Temporal, which is a valid build-vs-buy choice.)

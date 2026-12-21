@@ -1,0 +1,9 @@
+title: Content feedback loop
+page: 11-ai-social-content-studio
+after: - **Feedback loop:**
+center: Feedback loop
+
+step: Generate posts   | top posts as examples
+step: Publish          | scheduled, exactly once
+step: Sync analytics   | likes, impressions, clicks
+step: Rank past posts  | best ones feed the next batch

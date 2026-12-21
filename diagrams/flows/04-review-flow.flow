@@ -1,0 +1,13 @@
+title: Review flow
+page: 04-ai-code-review-bot
+replaces: pull_request.synchronize
+
+event      start    PR updated          | webhook
+queued     active   Job queued          | ack 200
+take       active   Take job            | cancel older sha
+files      active   List files          | files + patches
+review     active   Review files        | fan-out · LLM
+aggregate  active   Aggregate findings  | dedupe + filter
+post       success  Post review         | inline comments
+
+main: event queued take files review aggregate post

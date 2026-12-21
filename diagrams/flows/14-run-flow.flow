@@ -1,0 +1,14 @@
+title: Run flow
+page: 14-ai-workflow-automation-builder
+replaces: event(eventId) → start run (dedupe)
+
+trigger    start     Trigger event   | dedupe by eventId
+created    active    Run created     | step scheduled
+queued     active    Task queued     | idempotency key
+exec       active    Execute step    | worker: LLM / API
+completed  active    Step completed  | output recorded
+next       decision  Schedule next   | append event
+
+main: trigger created queued exec completed next
+next > queued : next nodes [dashed]
+exec > queued : crash · resume from last event [dashed]

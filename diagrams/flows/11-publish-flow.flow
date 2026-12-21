@@ -1,0 +1,12 @@
+title: Publish flow
+page: 11-ai-social-content-studio
+replaces: claim due posts (atomic status update)
+
+claim    start     Claim due posts    | atomic status update
+delayed  waiting   Delayed job        | runAt = scheduledAt
+take     active    Take job at runAt
+check    decision  Still queued?      | not cancelled
+publish  active    Publish            | idempotency: our postId
+done     success   Published          | externalPostId saved
+
+main: claim delayed take check publish done

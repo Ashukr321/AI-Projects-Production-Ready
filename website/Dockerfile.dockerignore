@@ -1,0 +1,11 @@
+# Used with website/Dockerfile; paths are relative to the repo-root build context.
+**/node_modules
+**/.next
+.git
+**/.env*
+!website/.env.example
+**/*.pdf
+**/*.log
+**/npm-debug.log*
+.claude
+website/.claude

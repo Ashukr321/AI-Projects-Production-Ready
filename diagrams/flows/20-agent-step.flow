@@ -1,0 +1,18 @@
+title: One agent step
+page: 20-autonomous-coding-agent-platform
+replaces: step N start
+
+start    start     Step start          | event log
+llm      active    LLM call            | cached prefix + observation
+exec     active    Sandbox exec        | timeout, cpu/mem limits
+observe  active    Record observation  | step done
+stream   active    Stream log          | to client
+budget   decision  Budget check        | tokens + compute
+egress   external  Egress proxy        | npm registry allowed
+stopped  failure   Stopped             | over budget
+
+main: start llm exec observe stream budget
+exec > egress : network call
+egress > exec : response
+budget > start : next step [dashed]
+budget > stopped : over budget

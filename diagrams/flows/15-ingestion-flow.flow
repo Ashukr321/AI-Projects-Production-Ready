@@ -1,0 +1,12 @@
+title: Ingestion flow
+page: 15-llm-observability-platform
+replaces: client.messages.create(...)
+
+call      start     LLM call     | client.messages.create
+provider  external  Provider     | real call, unchanged path
+span      active    Buffer span  | non-blocking
+batch     active    Batch POST   | every 1s
+stream    active    Stream       | ingest → produce
+stored    success   Stored       | ClickHouse + sampled payloads
+
+main: call provider span batch stream stored

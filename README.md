@@ -1,6 +1,23 @@
+<p align="center"><img src="assets/banners/main.svg" alt="AI Projects – Production Ready" width="100%"></p>
+
 # AI Projects – Production Ready (System Design Edition)
 
 Thirty-four AI products for a MERN developer, each written as a **system design**: requirements, capacity estimation, high-level architecture, request flows, deep dives, data model, scaling, reliability, security and trade-offs. They go from easiest to hardest, and later designs reuse earlier ones.
+
+<!-- archify:mindmap -->
+## Project map
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/svg/mindmap-dark.svg">
+  <img src="diagrams/svg/mindmap-light.svg" alt="Map of all projects by tier">
+</picture>
+
+- **Foundation:** [01 AI Resume ↔ Job Matcher](01-ai-resume-job-matcher/README.md) · [02 Chat With Your Docs (RAG)](02-chat-with-docs-rag/README.md) · [03 AI Customer Support Agent](03-ai-support-agent/README.md) · [04 AI Code Review Bot](04-ai-code-review-bot/README.md) · [05 AI Meeting Summarizer](05-ai-meeting-summarizer/README.md) · [06 AI Interview Coach](06-ai-interview-coach/README.md) · [07 AI Analytics Copilot](07-ai-analytics-copilot/README.md) · [08 AI Content Moderation](08-ai-content-moderation/README.md) · [09 Semantic Search & Recommendations](09-ai-semantic-search-recommendations/README.md) · [10 Invoice & Receipt Extractor](10-ai-invoice-receipt-extractor/README.md) · [11 Social Content Studio](11-ai-social-content-studio/README.md) · [12 AI Email Assistant](12-ai-email-assistant/README.md) · [13 Personalized Tutor](13-ai-personalized-tutor/README.md) · [14 Workflow Automation Builder](14-ai-workflow-automation-builder/README.md) · [15 LLM Observability Platform](15-llm-observability-platform/README.md) · [16 AI Travel Planner Agent](16-ai-travel-planner-agent/README.md)
+- **Senior / Staff:** [17 Enterprise Knowledge Platform](17-enterprise-knowledge-platform/README.md) · [18 Company-wide AI Inference Gateway](18-ai-inference-gateway/README.md) · [19 Real-time Voice AI Agent](19-realtime-voice-ai-agent/README.md) · [20 Autonomous Coding Agent Platform](20-autonomous-coding-agent-platform/README.md) · [21 Real-time Fraud & Risk Platform](21-realtime-fraud-detection/README.md) · [22 Collaborative AI Document Editor](22-collaborative-ai-document-editor/README.md) · [23 Multi-Agent Deep Research Platform](23-multi-agent-deep-research-platform/README.md) · [24 LLM Fine-tuning & Serving Platform](24-llm-finetuning-serving-platform/README.md)
+- **RAG patterns:** [25 Legal Research Assistant](25-agentic-rag-legal-research/README.md) · [26 Company & Market Intelligence](26-graphrag-company-intelligence/README.md) · [27 Field Technician Assistant](27-multimodal-rag-technical-manuals/README.md) · [28 Codebase Assistant](28-code-rag-codebase-assistant/README.md) · [29 Financial News Copilot](29-realtime-rag-financial-news/README.md) · [30 Lecture Video Search](30-video-rag-lecture-search/README.md) · [31 Long-term Memory Assistant](31-long-term-memory-assistant/README.md) · [32 Clinical Guidelines Assistant](32-clinical-guidelines-rag/README.md) · [33 Citizen Services Helpdesk](33-multilingual-rag-citizen-services/README.md) · [34 RAGOps Platform](34-rag-evaluation-optimization-platform/README.md)
+<!-- /archify:mindmap -->
+
+## Projects
 
 | # | Project | Core system-design topics |
 |---|---|---|
@@ -147,3 +164,7 @@ flowchart LR
 
 ## Suggested order
 01 → 02 → 03 covers the core of most AI-engineering interviews: structured output, RAG and agents. Then 04–06 add distributed-systems depth. 07–16 are each built around one classic system-design topic, so pick the ones that match the roles you're targeting. For senior roles, go deep on one or two of 17–24 rather than wide across many.
+
+## Diagrams
+
+The flow diagrams and the project map are built from short text files in [`diagrams/`](diagrams/README.md) with [Archify](https://github.com/tt-a1i/archify) (Apache-2.0). Its license and notice are in [`diagrams/svg/`](diagrams/svg/LICENSE). Each diagram has a "Text version" underneath. The architecture (component) diagrams stay in Mermaid.

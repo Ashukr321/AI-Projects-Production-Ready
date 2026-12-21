@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" font-family="Segoe UI, Inter, -apple-system, Helvetica, Arial, sans-serif" role="img" aria-label="01 · AI Resume ↔ Job Matcher">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b16"/><stop offset="1" stop-color="#0d1b3a"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".85" cy=".2" r=".6">
+      <stop offset="0" stop-color="#6366f1" stop-opacity=".35"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#ffffff" opacity=".08"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="card"><rect width="100%" height="100%" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+  <rect width="1280" height="320" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="320" rx="24" fill="url(#dots)"/>
+  <rect width="1280" height="320" rx="24" fill="url(#halo)"/>
+  <g opacity=".55">
+  <line x1="912" y1="250" x2="949" y2="276" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="912" y1="250" x2="870" y2="171" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1158" y1="96" x2="1186" y2="143" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1158" y1="96" x2="1157" y2="31" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1053" y1="147" x2="1034" y2="218" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1053" y1="147" x2="1114" y2="235" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1114" y1="235" x2="1034" y2="218" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1114" y1="235" x2="1053" y2="147" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="897" y1="37" x2="871" y2="88" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="897" y1="37" x2="944" y2="140" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1186" y1="143" x2="1226" y2="129" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1186" y1="143" x2="1158" y2="96" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1157" y1="31" x2="1212" y2="38" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1157" y1="31" x2="1158" y2="96" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1034" y1="218" x2="1053" y2="147" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1034" y1="218" x2="1114" y2="235" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="949" y1="276" x2="912" y2="250" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="949" y1="276" x2="1034" y2="218" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1212" y1="38" x2="1157" y2="31" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1212" y1="38" x2="1158" y2="96" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="870" y1="171" x2="944" y2="140" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="870" y1="171" x2="871" y2="88" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1226" y1="129" x2="1186" y2="143" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1226" y1="129" x2="1158" y2="96" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="944" y1="140" x2="870" y2="171" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="944" y1="140" x2="871" y2="88" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="871" y1="88" x2="897" y2="37" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="871" y1="88" x2="870" y2="171" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <circle cx="912" cy="250" r="5.2" fill="#6366f1" filter="url(#glow)" opacity=".8"><animate attributeName="opacity" values=".35;1;.35" dur="3.5s" repeatCount="indefinite"/></circle>
+  <circle cx="1158" cy="96" r="4.2" fill="#22d3ee" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="1053" cy="147" r="4.2" fill="#6366f1" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="1114" cy="235" r="4.1" fill="#22d3ee" filter="url(#glow)" opacity=".8"><animate attributeName="opacity" values=".35;1;.35" dur="3.4s" repeatCount="indefinite"/></circle>
+  <circle cx="897" cy="37" r="4.4" fill="#6366f1" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="1186" cy="143" r="3.1" fill="#22d3ee" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="1157" cy="31" r="7.2" fill="#6366f1" filter="url(#glow)" opacity=".8"><animate attributeName="opacity" values=".35;1;.35" dur="3.6s" repeatCount="indefinite"/></circle>
+  <circle cx="1034" cy="218" r="6.2" fill="#22d3ee" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="949" cy="276" r="3.9" fill="#6366f1" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="1212" cy="38" r="8.0" fill="#22d3ee" filter="url(#glow)" opacity=".8"><animate attributeName="opacity" values=".35;1;.35" dur="4.2s" repeatCount="indefinite"/></circle>
+  <circle cx="870" cy="171" r="3.6" fill="#6366f1" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="1226" cy="129" r="4.7" fill="#22d3ee" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="944" cy="140" r="6.6" fill="#6366f1" filter="url(#glow)" opacity=".8"><animate attributeName="opacity" values=".35;1;.35" dur="3.9s" repeatCount="indefinite"/></circle>
+  <circle cx="871" cy="88" r="7.7" fill="#22d3ee" filter="url(#glow)" opacity=".8"></circle>
+  </g>
+  <text x="64" y="200" font-size="150" font-weight="800" fill="url(#acc)" opacity=".95">01</text>
+  <rect x="268" y="70" width="3" height="190" rx="1.5" fill="url(#acc)" opacity=".6"/>
+  <rect x="300" y="72" width="293" height="30" rx="15" fill="#ffffff" fill-opacity=".06" stroke="url(#acc)" stroke-opacity=".6"/>
+  <text x="314" y="93" font-size="14" font-weight="700" letter-spacing="2" fill="#22d3ee">FOUNDATION · SYSTEM DESIGN</text>
+  <text x="300" y="168" font-size="54" font-weight="800" fill="#f8fafc">AI Resume ↔ Job Matcher</text>
+  <text x="300" y="214" font-size="22" fill="#a9b4c8">Async jobs + SSE, content-hash caching, deterministic scoring vs LLM</text>
+  <rect x="0" y="314" width="1280" height="6" fill="url(#acc)" opacity=".9"/>
+  </g>
+</svg>

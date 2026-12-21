@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/12.svg" alt="12 · AI Email Assistant" width="100%"></p>
+
 # 12 · AI Email Assistant (Inbox Triage & Drafts) — System Design
 
 ## 1. Problem
@@ -52,6 +54,15 @@ flowchart LR
 | Draft generator | Thread + style + user calendar availability → draft. Written into the mailbox drafts folder |
 
 ## 6. Flow
+<!-- archify:12-mail-flow -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/12-mail-flow-dark.svg">
+  <img src="../diagrams/svg/12-mail-flow-light.svg" alt="New mail flow: Gmail push → Mailbox job → Fetch delta → Clean + bulk detect → Triage → Label + save">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```mermaid
 sequenceDiagram
   Gmail->>Receiver: push (historyId)
@@ -66,6 +77,9 @@ sequenceDiagram
   end
   Worker->>DB: save cursor + metadata (not body)
 ```
+
+</details>
+<!-- /archify:12-mail-flow -->
 
 ## 7. Deep dives
 - **Privacy-first storage:** store message IDs, categories, summaries and tasks, not full bodies. Fetch bodies from the provider when needed. Delete everything when the user disconnects.

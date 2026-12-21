@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/31.svg" alt="31 · Long-term Memory Assistant" width="100%"></p>
+
 # 31 · Memory RAG — Personal AI Assistant with Long-term Memory — Senior System Design
 
 > **RAG pattern: Memory RAG (read and write).** Normal RAG reads from a fixed corpus. A memory assistant also **writes**: after each conversation it decides what is worth remembering ("user is vegetarian", "project deadline is 15 Jan", "prefers short answers"), updates or forgets outdated facts, and retrieves the right memories later. The corpus is the user's own life, and it changes constantly.

@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/26.svg" alt="26 · Company &amp; Market Intelligence" width="100%"></p>
+
 # 26 · GraphRAG — Company & Market Intelligence — Senior System Design
 
 > **RAG pattern: GraphRAG (knowledge graph + vectors).** Vector search finds *similar text*. It fails on questions about **relationships across many documents**: "Which of our suppliers share board members with competitors?" or "What are the main themes across 10k news articles about EV batteries?" GraphRAG extracts entities and relationships into a graph, builds community summaries, and answers from both the graph and the text.

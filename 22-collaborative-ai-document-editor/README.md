@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/22.svg" alt="22 · Collaborative AI Document Editor" width="100%"></p>
+
 # 22 · Collaborative AI Document Editor — Senior System Design
 
 > **Senior tier.** A shared document editor where many people edit the same doc in real time, and an **AI co-writer is another collaborator**. It can rewrite sections, insert content, answer comments and run "make the whole doc more formal" while humans keep typing. The hard part is **merging AI edits with human edits without conflicts or lost work**.
@@ -50,6 +52,15 @@ flowchart LR
 | Snapshotting | Every N ops or minutes, snapshot the doc state and truncate the log. Clients load snapshot + tail |
 
 ## 6. Critical flow: AI rewrite while humans type
+<!-- archify:22-ai-rewrite-flow -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/22-ai-rewrite-flow-dark.svg">
+  <img src="../diagrams/svg/22-ai-rewrite-flow-light.svg" alt="AI rewrite while humans type: Request rewrite → AI job → AI joins as peer → Generate → Suggestion ops → Suggestion shown → Accepted">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```mermaid
 sequenceDiagram
   UserA->>CollabSrv: "AI: rewrite paragraph 3 formally"
@@ -63,6 +74,9 @@ sequenceDiagram
   CollabSrv-->>UserB: suggestion appears, ¶5 edits intact
   UserA->>CollabSrv: accept → ops replace original ¶3
 ```
+
+</details>
+<!-- /archify:22-ai-rewrite-flow -->
 
 ## 7. Deep dives
 1. **Why CRDTs instead of OT here.** Operational transformation (Google Docs' approach) needs a central server to transform every op, so offline work and a long-running AI peer are harder. With CRDTs, any peer, the AI included, can edit concurrently, and everything converges.

@@ -1,0 +1,15 @@
+title: Turn flow (with latency hiding)
+page: 06-ai-interview-coach
+replaces: Client->>Orchestrator: answer:submit
+
+answer    start     Answer submitted    | answer:submit
+parallel  active    Score + draft next  | evaluator ∥ interviewer
+decide    decision  Follow-up needed?   | from evaluator scores
+question  active    Stream question     | interviewer
+persist   success   Persist turn        | Redis live state + Mongo
+followup  active    Follow-up instead   | interviewer
+
+main: answer parallel decide question persist
+decide > question : no · use draft
+decide > followup : yes
+followup > persist : streamed

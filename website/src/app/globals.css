@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-accent: #6366f1;
+  --color-accent-soft: #818cf8;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100;
+}
+
+/* Light/dark pairs of diagrams: show the one matching the site theme. */
+html.dark .theme-light,
+html:not(.dark) .theme-dark {
+  display: none;
+}
+
+/* Wide diagrams keep a readable size and scroll sideways on small screens. */
+.diagram {
+  @apply my-6 overflow-x-auto rounded-xl border border-neutral-200 dark:border-neutral-800;
+}
+.diagram img,
+.diagram object {
+  @apply m-0 block max-w-none rounded-none;
+  width: max(100%, 760px);
+}
+.diagram-map img,
+.diagram-map object {
+  width: max(100%, 900px);
+}
+
+.prose details {
+  @apply my-4 rounded-lg border border-neutral-200 px-4 py-2 dark:border-neutral-800;
+}
+.prose summary {
+  @apply cursor-pointer font-medium text-neutral-600 dark:text-neutral-400;
+}

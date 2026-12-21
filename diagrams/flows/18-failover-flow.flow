@@ -1,0 +1,14 @@
+title: Failover during streaming
+page: 18-ai-inference-gateway
+replaces: POST /v1/messages (stream, model=smart)
+
+req       start     Request          | model=smart
+checks    active    Auth + limits    | auth · limits · PII
+route     active    Route            | smart → Anthropic
+primary   external  Anthropic        | request
+fallback  external  OpenAI fallback  | policy allows
+stream    active    Stream           | normalized
+meter     success   Usage event      | fallback=true
+
+main: req checks route primary fallback stream meter
+primary > fallback : 529 before first byte

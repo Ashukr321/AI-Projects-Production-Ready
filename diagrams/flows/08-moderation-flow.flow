@@ -1,0 +1,18 @@
+title: Moderation cascade
+page: 08-ai-content-moderation
+replaces: POST /moderate {text, userId, context}
+
+req    start     Moderate request  | text, userId, context
+l1     decision  L1 rules          | rules + reputation
+l2     decision  L2 classifier     | category scores
+l3     active    L3 LLM judge      | async · content hidden meanwhile
+final  success   Final decision    | webhook
+fast   success   Decision          | ≈5 ms or ≈100 ms
+human  waiting   Human review      | low confidence
+
+main: req l1 l2 l3 final
+l1 > fast : clear allow/block
+l2 > fast : outside grey band
+l2 > l3 : grey zone
+l3 > human : low confidence
+human > final : decided

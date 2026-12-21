@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/29.svg" alt="29 · Financial News Copilot" width="100%"></p>
+
 # 29 · Real-time RAG — Financial News & Markets Copilot — Senior System Design
 
 > **RAG pattern: Streaming / time-aware RAG.** In markets, a 10-minute-old answer is wrong. Documents (news, filings, earnings transcripts, price data) arrive constantly, and **relevance decays with time**. "Why is the stock down today?" must use the last hour's news, not last year's. The index is a stream, and recency is part of retrieval.

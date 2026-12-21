@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/32.svg" alt="32 · Clinical Guidelines Assistant" width="100%"></p>
+
 # 32 · High-Assurance RAG — Clinical Guidelines Assistant — Senior System Design
 
 > **RAG pattern: Regulated / high-assurance RAG.** Doctors and nurses ask about dosing, contraindications and treatment protocols from approved hospital guidelines and drug formularies. In healthcare, **"I don't know" is a correct answer and a confident wrong answer can harm a patient**. The design is about abstention, verification, version control of sources, and audit, more than about retrieval quality.

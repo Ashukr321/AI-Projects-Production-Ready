@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/20.svg" alt="20 · Autonomous Coding Agent Platform" width="100%"></p>
+
 # 20 · Autonomous Coding Agent Platform — Senior System Design
 
 > **Senior tier.** Users assign a GitHub issue to an AI agent. The agent clones the repo into an isolated sandbox, explores the code, edits files, runs tests, iterates for 10–60 minutes, and opens a pull request. The hard problems are **running untrusted code safely at scale**, **long-running stateful jobs**, and **cost control**.
@@ -55,6 +57,15 @@ flowchart TB
 | Context manager | Summarizes or compacts old steps, keeps the prompt-cache prefix stable to maximize cache hits |
 
 ## 6. Critical flow: one agent step
+<!-- archify:20-agent-step -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/20-agent-step-dark.svg">
+  <img src="../diagrams/svg/20-agent-step-light.svg" alt="One agent step: Step start → LLM call → Sandbox exec → Record observation → Stream log → Budget check">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```mermaid
 sequenceDiagram
   Orch->>EventLog: step N start
@@ -67,6 +78,9 @@ sequenceDiagram
   Orch->>Client: stream log
   Orch->>Budget: tokens + compute ($) check
 ```
+
+</details>
+<!-- /archify:20-agent-step -->
 
 ## 7. Deep dives
 1. **Isolation in layers.** microVM → seccomp → no privileged mode → egress allowlist → no cloud metadata endpoint → per-task short-lived GitHub token scoped to a single repo. Assume the sandbox **will** be compromised by the code it runs, and limit what that compromise can reach.

@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/16.svg" alt="16 · AI Travel Planner Agent" width="100%"></p>
+
 # 16 · AI Travel Planner Agent — System Design
 
 ## 1. Problem
@@ -52,6 +54,15 @@ flowchart LR
 | Itinerary store | Versioned. Every edit creates a new version, so the user can undo |
 
 ## 6. Planning flow
+<!-- archify:16-planning-flow -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/16-planning-flow-dark.svg">
+  <img src="../diagrams/svg/16-planning-flow-light.svg" alt="Planning flow: Preferences → Research → Draft itinerary → Validate → Stream itinerary">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```mermaid
 sequenceDiagram
   User->>API: "5 days Japan, $2k, food+temples"
@@ -66,6 +77,9 @@ sequenceDiagram
   end
   Orchestrator-->>User: stream day-by-day + map pins
 ```
+
+</details>
+<!-- /archify:16-planning-flow -->
 
 ## 7. Deep dives
 - **LLM proposes, code checks:** LLMs are bad at arithmetic and time maths. Feasibility (hours, routes, budget) is computed in code, and violations go back to the LLM as feedback.

@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/01.svg" alt="01 · AI Resume ↔ Job Matcher" width="100%"></p>
+
 # 01 · AI Resume ↔ Job Matcher — System Design
 
 ## 1. Problem
@@ -53,6 +55,15 @@ flowchart LR
 | LLM gateway (in worker) | Retries, timeouts, JSON schema validation, token metering | One place to control cost and failures |
 
 ## 6. Request flow
+<!-- archify:01-request-flow -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/01-request-flow-dark.svg">
+  <img src="../diagrams/svg/01-request-flow-light.svg" alt="Analysis request flow: Analysis queued → Extract JSON → Match skills → Score → Rewrite bullets → Result over SSE">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```mermaid
 sequenceDiagram
   participant C as Client
@@ -72,6 +83,9 @@ sequenceDiagram
   W->>A: publish done
   A-->>C: SSE: result
 ```
+
+</details>
+<!-- /archify:01-request-flow -->
 
 ## 7. Deep dive: matching and scoring
 - **Extraction (LLM):** turns free text into a strict JSON schema, which is validated. If validation fails, the call is retried once with the validation error added to the prompt.

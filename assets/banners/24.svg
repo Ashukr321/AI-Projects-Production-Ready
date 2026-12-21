@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" font-family="Segoe UI, Inter, -apple-system, Helvetica, Arial, sans-serif" role="img" aria-label="24 · LLM Fine-tuning &amp; Serving Platform">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b16"/><stop offset="1" stop-color="#1f0f3a"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".85" cy=".2" r=".6">
+      <stop offset="0" stop-color="#f472b6" stop-opacity=".35"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#ffffff" opacity=".08"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="card"><rect width="100%" height="100%" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+  <rect width="1280" height="320" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="320" rx="24" fill="url(#dots)"/>
+  <rect width="1280" height="320" rx="24" fill="url(#halo)"/>
+  <g opacity=".55">
+  <line x1="1138" y1="248" x2="1143" y2="229" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1138" y1="248" x2="1062" y2="279" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="931" y1="290" x2="979" y2="278" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="931" y1="290" x2="896" y2="227" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="936" y1="204" x2="919" y2="214" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="936" y1="204" x2="896" y2="227" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="896" y1="227" x2="893" y2="228" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="896" y1="227" x2="919" y2="214" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="919" y1="214" x2="936" y2="204" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="919" y1="214" x2="896" y2="227" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1143" y1="229" x2="1138" y2="248" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1143" y1="229" x2="1148" y2="145" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1032" y1="255" x2="1062" y2="279" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1032" y1="255" x2="979" y2="278" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1245" y1="60" x2="1189" y2="71" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1245" y1="60" x2="1148" y2="145" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1062" y1="279" x2="1032" y2="255" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1062" y1="279" x2="1138" y2="248" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1148" y1="145" x2="1143" y2="229" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1148" y1="145" x2="1189" y2="71" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="979" y1="278" x2="931" y2="290" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="979" y1="278" x2="1032" y2="255" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="893" y1="228" x2="896" y2="227" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="893" y1="228" x2="919" y2="214" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1189" y1="71" x2="1245" y2="60" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1189" y1="71" x2="1148" y2="145" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="987" y1="109" x2="936" y2="204" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="987" y1="109" x2="919" y2="214" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <circle cx="1138" cy="248" r="5.7" fill="#f472b6" filter="url(#glow)" opacity=".8"><animate attributeName="opacity" values=".35;1;.35" dur="3.2s" repeatCount="indefinite"/></circle>
+  <circle cx="931" cy="290" r="7.5" fill="#a78bfa" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="936" cy="204" r="7.6" fill="#f472b6" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="896" cy="227" r="4.6" fill="#a78bfa" filter="url(#glow)" opacity=".8"><animate attributeName="opacity" values=".35;1;.35" dur="4.3s" repeatCount="indefinite"/></circle>
+  <circle cx="919" cy="214" r="3.3" fill="#f472b6" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="1143" cy="229" r="3.5" fill="#a78bfa" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="1032" cy="255" r="6.3" fill="#f472b6" filter="url(#glow)" opacity=".8"><animate attributeName="opacity" values=".35;1;.35" dur="4.1s" repeatCount="indefinite"/></circle>
+  <circle cx="1245" cy="60" r="7.1" fill="#a78bfa" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="1062" cy="279" r="8.0" fill="#f472b6" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="1148" cy="145" r="7.3" fill="#a78bfa" filter="url(#glow)" opacity=".8"><animate attributeName="opacity" values=".35;1;.35" dur="3.0s" repeatCount="indefinite"/></circle>
+  <circle cx="979" cy="278" r="6.7" fill="#f472b6" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="893" cy="228" r="7.6" fill="#a78bfa" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="1189" cy="71" r="3.5" fill="#f472b6" filter="url(#glow)" opacity=".8"><animate attributeName="opacity" values=".35;1;.35" dur="3.5s" repeatCount="indefinite"/></circle>
+  <circle cx="987" cy="109" r="3.8" fill="#a78bfa" filter="url(#glow)" opacity=".8"></circle>
+  </g>
+  <text x="64" y="200" font-size="150" font-weight="800" fill="url(#acc)" opacity=".95">24</text>
+  <rect x="268" y="70" width="3" height="190" rx="1.5" fill="url(#acc)" opacity=".6"/>
+  <rect x="300" y="72" width="334" height="30" rx="15" fill="#ffffff" fill-opacity=".06" stroke="url(#acc)" stroke-opacity=".6"/>
+  <text x="314" y="93" font-size="14" font-weight="700" letter-spacing="2" fill="#a78bfa">SENIOR / STAFF · SYSTEM DESIGN</text>
+  <text x="300" y="164" font-size="44" font-weight="800" fill="#f8fafc">LLM Fine-tuning &amp; Serving Platform</text>
+  <text x="300" y="214" font-size="22" fill="#a9b4c8">GPU scheduling + preemption, multi-LoRA serving economics, eval-gated</text><text x="300" y="246" font-size="22" fill="#a9b4c8">canary rollouts, lineage</text>
+  <rect x="0" y="314" width="1280" height="6" fill="url(#acc)" opacity=".9"/>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+title: Agent loop flow
+page: 03-ai-support-agent
+replaces: "Where is order 123?"
+
+msg     start     Customer message     | "Where is order 123?"
+llm     decision  LLM picks next step  | history + tool definitions
+tool    active    Run tool             | customerId from session
+result  active    Tool result          | audited
+answer  success   Final answer         | streamed to customer
+
+main: msg llm tool result answer
+llm > tool : tool_call
+tool > result : order service reply
+result > answer : LLM writes final text
+result > llm : another tool (max 5) [dashed]

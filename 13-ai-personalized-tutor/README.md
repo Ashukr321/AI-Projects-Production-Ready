@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/13.svg" alt="13 · Personalized Tutor" width="100%"></p>
+
 # 13 · AI Personalized Tutor & Quiz Generator — System Design
 
 ## 1. Problem
@@ -60,6 +62,15 @@ flowchart TB
 | Tutor service | Retrieves material, then uses a Socratic system prompt: ask guiding questions, give a hint ladder, only reveal the answer after N attempts |
 
 ## 6. Practice flow
+<!-- archify:13-practice-loop -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/13-practice-loop-dark.svg">
+  <img src="../diagrams/svg/13-practice-loop-light.svg" alt="Practice loop (cycle): Pick next item → Answer → Grade → Update mastery → Pick next item">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```mermaid
 sequenceDiagram
   Student->>API: next question
@@ -73,6 +84,9 @@ sequenceDiagram
   end
   API->>Mastery: update P(known), schedule next review
 ```
+
+</details>
+<!-- /archify:13-practice-loop -->
 
 ## 7. Deep dives
 - **Correctness by construction:** generate, then verify independently, then check against the source, then learn from students' "report error" flags. Questions with high report rates are removed automatically.

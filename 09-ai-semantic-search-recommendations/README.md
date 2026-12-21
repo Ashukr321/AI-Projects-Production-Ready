@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/09.svg" alt="09 · Semantic Search &amp; Recommendations" width="100%"></p>
+
 # 09 · AI Semantic Search & Recommendations (E-commerce) — System Design
 
 ## 1. Problem
@@ -57,6 +59,15 @@ flowchart TB
 | Event pipeline | Click and cart events update session features in real time and train the ranker in batch |
 
 ## 6. Search flow
+<!-- archify:09-search-flow -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/09-search-flow-dark.svg">
+  <img src="../diagrams/svg/09-search-flow-light.svg" alt="Search flow: Search query → Parsed query cached? → Retrieve → Rank → Results">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```mermaid
 sequenceDiagram
   User->>API: q="comfy shoes standing all day under 3k"
@@ -74,6 +85,9 @@ sequenceDiagram
   Ranker-->>API: top 48
   API-->>User: results (+ log impression)
 ```
+
+</details>
+<!-- /archify:09-search-flow -->
 
 ## 7. Deep dives
 - **Cold start:** new products have no clicks but get enriched embeddings immediately, so they can still be found. New users get popular-in-segment items until there is session data.

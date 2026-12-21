@@ -1,0 +1,13 @@
+title: Authorization scoring
+page: 21-realtime-fraud-detection
+replaces: score(txn) [deadline 50ms]
+
+txn       start     Score request     | 50 ms deadline
+features  active    Features ∥ rules  | ≤10 ms
+model     active    Model predict     | ≤10 ms
+combine   decision  Combine           | rules + score bands
+reply     active    Decision          | + reason codes
+event     active    Decision event    | Kafka
+velocity  success   Update velocity   | Flink · ≤1 s
+
+main: txn features model combine reply event velocity

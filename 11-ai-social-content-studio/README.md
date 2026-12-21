@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/11.svg" alt="11 · Social Content Studio" width="100%"></p>
+
 # 11 · AI Social Media Content Studio — System Design
 
 ## 1. Problem
@@ -55,6 +57,15 @@ flowchart LR
 | Analytics sync | Pulls likes, impressions and clicks back on a schedule. Top posts feed brand voice context |
 
 ## 6. Publish flow
+<!-- archify:11-publish-flow -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/11-publish-flow-dark.svg">
+  <img src="../diagrams/svg/11-publish-flow-light.svg" alt="Publish flow: Claim due posts → Delayed job → Take job at runAt → Still queued? → Publish → Published">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```mermaid
 sequenceDiagram
   Scheduler->>DB: claim due posts (atomic status update)
@@ -66,10 +77,32 @@ sequenceDiagram
   Worker->>DB: status=published
 ```
 
+</details>
+<!-- /archify:11-publish-flow -->
+
 ## 7. Deep dives
 - **Exactly-once publishing:** an atomic claim in the DB, plus checking for `externalPostId` before retrying, plus a platform idempotency key where supported. Double-posting is the worst failure, so retry only on errors that prove the post wasn't published.
 - **Spikes at :00:** jobs are enqueued up to 60 s early as delayed jobs, so workers aren't flooded at the boundary, and a per-platform token bucket smooths the rest.
 - **Feedback loop:** engagement metrics rank past posts, and the best ones become the examples for future generations.
+
+<!-- archify:11-feedback-loop -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/11-feedback-loop-dark.svg">
+  <img src="../diagrams/svg/11-feedback-loop-light.svg" alt="Content feedback loop (cycle): Generate posts → Publish → Sync analytics → Rank past posts → Generate posts">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
+1. Generate posts — top posts as examples
+2. Publish — scheduled, exactly once
+3. Sync analytics — likes, impressions, clicks
+4. Rank past posts — best ones feed the next batch
+
+Then back to step 1 (Generate posts).
+
+</details>
+<!-- /archify:11-feedback-loop -->
 
 ## 8. Data model
 - `brands {workspaceId, voiceRules, bannedWords[], assets[]}`

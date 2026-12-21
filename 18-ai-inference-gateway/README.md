@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/18.svg" alt="18 · Company-wide AI Inference Gateway" width="100%"></p>
+
 # 18 · Company-wide AI Inference Gateway — Senior System Design
 
 > **Senior tier.** Every team in a 2,000-engineer company wants to call LLMs. This is the **platform team's** product: one gateway in the request path of all AI traffic. It provides multi-provider routing, failover, quotas, cost attribution, semantic caching, PII protection and streaming, at **20k requests/s** with very little added latency.
@@ -57,6 +59,15 @@ flowchart LR
 | Control plane | Config is pushed (watch/stream) to the gateways, so the request path never calls the control plane |
 
 ## 6. Critical flow: failover during streaming
+<!-- archify:18-failover-flow -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/18-failover-flow-dark.svg">
+  <img src="../diagrams/svg/18-failover-flow-light.svg" alt="Failover during streaming: Request → Auth + limits → Route → Anthropic → OpenAI fallback → Stream → Usage event">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```mermaid
 sequenceDiagram
   Service->>Gateway: POST /v1/messages (stream, model=smart)
@@ -69,6 +80,9 @@ sequenceDiagram
   Gateway-->>Service: normalized stream chunks
   Gateway->>Kafka: usage event (tokens, cost, team, fallback=true)
 ```
+
+</details>
+<!-- /archify:18-failover-flow -->
 
 ## 7. Deep dives
 1. **Streaming retries.** Once tokens have reached the client you can't silently switch provider. Only retry before the first byte. After that, emit an error event and let the client decide.

@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/04.svg" alt="04 · AI Code Review Bot" width="100%"></p>
+
 # 04 · AI Code Review Bot — System Design
 
 ## 1. Problem
@@ -54,6 +56,15 @@ flowchart LR
 | GitHub client | Per-installation token cache, respects primary and secondary rate limits |
 
 ## 6. Flow
+<!-- archify:04-review-flow -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/04-review-flow-dark.svg">
+  <img src="../diagrams/svg/04-review-flow-light.svg" alt="Review flow: PR updated → Job queued → Take job → List files → Review files → Aggregate findings → Post review">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```mermaid
 sequenceDiagram
   GitHub->>Ingress: pull_request.synchronize
@@ -67,6 +78,9 @@ sequenceDiagram
   Aggregator->>GitHub: create review (inline comments)
   Aggregator->>DB: store review + metrics
 ```
+
+</details>
+<!-- /archify:04-review-flow -->
 
 ## 7. Deep dives
 **Large-diff handling**

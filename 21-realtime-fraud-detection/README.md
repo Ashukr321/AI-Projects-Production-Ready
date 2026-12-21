@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/21.svg" alt="21 · Real-time Fraud &amp; Risk Platform" width="100%"></p>
+
 # 21 · Real-time Fraud & Risk Platform with AI Investigator — Senior System Design
 
 > **Senior tier.** A payments company needs to score every transaction for fraud **in under 50 ms** before it's approved. Suspicious cases go to analysts, who get an **LLM investigator copilot** that gathers evidence and drafts the case write-up. Money, latency, correctness and regulation all at once.
@@ -58,6 +60,15 @@ flowchart LR
 | LLM investigator | For analyst cases only: gathers linked transactions and graph neighbors, summarizes evidence, drafts the SAR/case note, suggests a decision. **The analyst decides** |
 
 ## 6. Critical flow: authorization
+<!-- archify:21-authorization-flow -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/21-authorization-flow-dark.svg">
+  <img src="../diagrams/svg/21-authorization-flow-light.svg" alt="Authorization scoring: Score request → Features ∥ rules → Model predict → Combine → Decision → Decision event → Update velocity">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```mermaid
 sequenceDiagram
   Payment->>Scoring: score(txn) [deadline 50ms]
@@ -72,6 +83,9 @@ sequenceDiagram
   Payment->>Kafka: txn + decision event
   Kafka->>Flink: update velocity windows (≤1s)
 ```
+
+</details>
+<!-- /archify:21-authorization-flow -->
 
 ## 7. Deep dives
 1. **Training/serving skew.** Offline features (computed in batch) must exactly match online ones (streaming). Define each feature once in a feature platform that generates both the streaming job and the backfill, and run continuous skew monitoring.

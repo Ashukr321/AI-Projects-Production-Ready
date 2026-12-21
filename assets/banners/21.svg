@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" font-family="Segoe UI, Inter, -apple-system, Helvetica, Arial, sans-serif" role="img" aria-label="21 · Real-time Fraud &amp; Risk Platform">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b16"/><stop offset="1" stop-color="#1f0f3a"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".85" cy=".2" r=".6">
+      <stop offset="0" stop-color="#f472b6" stop-opacity=".35"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#ffffff" opacity=".08"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="card"><rect width="100%" height="100%" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+  <rect width="1280" height="320" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="320" rx="24" fill="url(#dots)"/>
+  <rect width="1280" height="320" rx="24" fill="url(#halo)"/>
+  <g opacity=".55">
+  <line x1="924" y1="209" x2="944" y2="236" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="924" y1="209" x2="861" y2="126" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1108" y1="155" x2="1175" y2="163" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1108" y1="155" x2="1057" y2="91" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="944" y1="236" x2="924" y2="209" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="944" y1="236" x2="861" y2="126" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1175" y1="163" x2="1201" y2="190" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1175" y1="163" x2="1231" y2="126" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1057" y1="91" x2="1054" y2="60" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1057" y1="91" x2="1088" y2="48" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="861" y1="126" x2="873" y2="116" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="861" y1="126" x2="924" y2="209" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1088" y1="48" x2="1054" y2="60" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1088" y1="48" x2="1057" y2="91" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1170" y1="90" x2="1231" y2="126" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1170" y1="90" x2="1175" y2="163" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="951" y1="41" x2="1054" y2="60" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="951" y1="41" x2="873" y2="116" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1249" y1="222" x2="1201" y2="190" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1249" y1="222" x2="1175" y2="163" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1201" y1="190" x2="1175" y2="163" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1201" y1="190" x2="1249" y2="222" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="873" y1="116" x2="861" y2="126" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="873" y1="116" x2="924" y2="209" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1054" y1="60" x2="1057" y2="91" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1054" y1="60" x2="1088" y2="48" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1231" y1="126" x2="1175" y2="163" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1231" y1="126" x2="1201" y2="190" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <circle cx="924" cy="209" r="3.8" fill="#f472b6" filter="url(#glow)" opacity=".8"><animate attributeName="opacity" values=".35;1;.35" dur="4.1s" repeatCount="indefinite"/></circle>
+  <circle cx="1108" cy="155" r="3.6" fill="#a78bfa" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="944" cy="236" r="7.6" fill="#f472b6" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="1175" cy="163" r="5.3" fill="#a78bfa" filter="url(#glow)" opacity=".8"><animate attributeName="opacity" values=".35;1;.35" dur="3.6s" repeatCount="indefinite"/></circle>
+  <circle cx="1057" cy="91" r="4.7" fill="#f472b6" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="861" cy="126" r="5.4" fill="#a78bfa" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="1088" cy="48" r="3.9" fill="#f472b6" filter="url(#glow)" opacity=".8"><animate attributeName="opacity" values=".35;1;.35" dur="2.6s" repeatCount="indefinite"/></circle>
+  <circle cx="1170" cy="90" r="7.3" fill="#a78bfa" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="951" cy="41" r="4.2" fill="#f472b6" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="1249" cy="222" r="6.9" fill="#a78bfa" filter="url(#glow)" opacity=".8"><animate attributeName="opacity" values=".35;1;.35" dur="2.9s" repeatCount="indefinite"/></circle>
+  <circle cx="1201" cy="190" r="7.8" fill="#f472b6" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="873" cy="116" r="7.5" fill="#a78bfa" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="1054" cy="60" r="6.8" fill="#f472b6" filter="url(#glow)" opacity=".8"><animate attributeName="opacity" values=".35;1;.35" dur="4.0s" repeatCount="indefinite"/></circle>
+  <circle cx="1231" cy="126" r="5.9" fill="#a78bfa" filter="url(#glow)" opacity=".8"></circle>
+  </g>
+  <text x="64" y="200" font-size="150" font-weight="800" fill="url(#acc)" opacity=".95">21</text>
+  <rect x="268" y="70" width="3" height="190" rx="1.5" fill="url(#acc)" opacity=".6"/>
+  <rect x="300" y="72" width="334" height="30" rx="15" fill="#ffffff" fill-opacity=".06" stroke="url(#acc)" stroke-opacity=".6"/>
+  <text x="314" y="93" font-size="14" font-weight="700" letter-spacing="2" fill="#a78bfa">SENIOR / STAFF · SYSTEM DESIGN</text>
+  <text x="300" y="166" font-size="48" font-weight="800" fill="#f8fafc">Real-time Fraud &amp; Risk Platform</text>
+  <text x="300" y="214" font-size="22" fill="#a9b4c8">50 ms scoring at 30k TPS, streaming features, training/serving skew,</text><text x="300" y="246" font-size="22" fill="#a9b4c8">label delay, LLM investigator</text>
+  <rect x="0" y="314" width="1280" height="6" fill="url(#acc)" opacity=".9"/>
+  </g>
+</svg>

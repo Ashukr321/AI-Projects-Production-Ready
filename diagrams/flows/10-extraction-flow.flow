@@ -1,0 +1,15 @@
+title: Extraction flow
+page: 10-ai-invoice-receipt-extractor
+replaces: upload invoice.pdf
+
+upload    start     Upload invoice
+queued    active    Queued          | job
+pre       active    Preprocess      | text layer, else images
+extract   active    Extract JSON    | LLM + vendor hints
+validate  decision  Validate        | math + duplicates
+ready     success   Ready           | auto-categorize · sync
+review    waiting   Needs review    | highlight fields
+
+main: upload queued pre extract validate ready
+validate > ready : valid & confident
+validate > review : otherwise

@@ -1,0 +1,12 @@
+title: Analysis request flow
+page: 01-ai-resume-job-matcher
+replaces: POST /analyses (resumeId, jobId)
+
+queued   start    Analysis queued  | quota check, 202 + analysisId
+extract  active   Extract JSON     | cache hit, else LLM
+match    active   Match skills     | embeddings → similarity
+score    active   Score            | deterministic formula
+rewrite  active   Rewrite bullets  | LLM
+done     success  Result over SSE  | worker publishes done
+
+main: queued extract match score rewrite done

@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/17.svg" alt="17 · Enterprise Knowledge Platform" width="100%"></p>
+
 # 17 · Enterprise Knowledge Platform (Permission-Aware RAG) — Senior System Design
 
 > **Senior tier.** Project 02 was "chat with my uploaded PDFs". This one is "chat with *everything* the company knows: Google Drive, Confluence, Slack, Jira, GitHub, Salesforce". Every answer must respect who can see what, in real time, across 10k employees and multiple data-residency regions.
@@ -62,6 +64,15 @@ flowchart TB
 | Query service | Query rewrite, hybrid retrieval with ACL filter, rerank, **a second live permission check** on the top-k for high-sensitivity sources, then generation |
 
 ## 6. Critical flow: a permission revoked
+<!-- archify:17-revocation-flow -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/17-revocation-flow-dark.svg">
+  <img src="../diagrams/svg/17-revocation-flow-light.svg" alt="A permission revoked: Doc unshared → ACL changed → Fetch ACL → Update chunks → Alice asks → X excluded">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```mermaid
 sequenceDiagram
   Drive->>Connector: webhook: doc X unshared from Alice
@@ -73,6 +84,9 @@ sequenceDiagram
   Query->>Index: filter acl ∩ Alice principals → X excluded
   Query->>Drive: (sensitive source) live check on top-k as a backstop
 ```
+
+</details>
+<!-- /archify:17-revocation-flow -->
 
 ## 7. Deep dives
 1. **Pre-filtering vs post-filtering.** Post-filtering (retrieve top 50, then drop forbidden) returns empty results for users with narrow access and leaks through timing. Pre-filtering inside ANN search is correct but can hurt the HNSW graph walk. Solution: filtered HNSW, plus a per-tenant partition, plus overfetching when the filter is selective.

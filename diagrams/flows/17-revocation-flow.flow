@@ -1,0 +1,12 @@
+title: A permission revoked
+page: 17-enterprise-knowledge-platform
+replaces: webhook: doc X unshared from Alice
+
+unshare  start    Doc unshared   | webhook from Drive
+change   active   ACL changed    | change log event
+fetch    active   Fetch ACL      | getAcl(X)
+update   active   Update chunks  | acl without Alice · ≤ 5 min
+query    active   Alice asks     | question
+filter   success  X excluded     | ACL filter + live check
+
+main: unshare change fetch update query filter

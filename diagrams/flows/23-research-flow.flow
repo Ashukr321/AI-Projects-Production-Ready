@@ -1,0 +1,17 @@
+title: Research job
+page: 23-multi-agent-deep-research-platform
+replaces: question + budget (30 min, $X)
+
+submit    start     Submit question   | + budget
+plan      active    Plan              | sub-questions
+fanout    active    Fan out           | bounded sub-agents
+evidence  active    Collect evidence  | fetch + quotes
+synth     decision  Gaps?             | lead reviews
+verify    active    Verify citations  | drop unsupported
+report    success   Final report
+approve   waiting   Plan checkpoint   | optional approval
+
+main: submit plan fanout evidence synth verify report
+plan > approve : optional
+approve > fanout : approved
+synth > fanout : gaps · spawn more [dashed]

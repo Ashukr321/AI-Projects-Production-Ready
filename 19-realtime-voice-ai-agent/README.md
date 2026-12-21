@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/19.svg" alt="19 · Real-time Voice AI Agent" width="100%"></p>
+
 # 19 · Real-time Voice AI Agent for Call Centers — Senior System Design
 
 > **Senior tier.** A phone agent that answers inbound calls for a bank or clinic: books appointments, answers questions, verifies identity, and transfers to humans. The defining constraint is **latency**. Humans notice a pause longer than about 800 ms, so the whole speech-to-text → LLM → text-to-speech loop must fit in that time.
@@ -64,6 +66,15 @@ flowchart LR
 | Transfer | Warm transfer: a SIP REFER or bridge to a human queue, with the AI summary pushed to the agent's desktop screen |
 
 ## 7. Critical flow: one turn with interruption
+<!-- archify:19-turn-flow -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/19-turn-flow-dark.svg">
+  <img src="../diagrams/svg/19-turn-flow-light.svg" alt="One turn with interruption: Caller speaks → Streaming STT → End of turn? → Speculative LLM → Stream TTS → Barge-in → Stop + truncate">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```mermaid
 sequenceDiagram
   Caller->>Media: audio frames (20ms)
@@ -79,6 +90,9 @@ sequenceDiagram
   Orch->>Media: stop playback; cancel TTS/LLM
   Orch->>Orch: truncate history to heard text
 ```
+
+</details>
+<!-- /archify:19-turn-flow -->
 
 ## 8. Deep dives
 1. **Call stickiness and failover.** A call is a stateful actor on one node. If the node dies, the media session is re-established through the SIP edge onto a new node, and the actor's state is rebuilt from the event log (transcript so far). The user hears a ~1 s gap instead of a dropped call.

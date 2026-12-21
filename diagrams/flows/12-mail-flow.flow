@@ -1,0 +1,15 @@
+title: New mail flow
+page: 12-ai-email-assistant
+replaces: push (historyId)
+
+push    start     Gmail push           | historyId
+queued  active    Mailbox job          | per-mailbox queue
+fetch   active    Fetch delta          | history since cursor
+clean   active    Clean + bulk detect
+triage  decision  Triage               | small LLM: category + tasks
+label   success   Label + save         | cursor + metadata, not body
+draft   active    Draft reply          | large LLM, user's style
+
+main: push queued fetch clean triage label
+triage > draft : needs reply & high priority
+draft > label : create draft

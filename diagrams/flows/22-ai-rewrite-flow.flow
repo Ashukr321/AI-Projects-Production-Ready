@@ -1,0 +1,14 @@
+title: AI rewrite while humans type
+page: 22-collaborative-ai-document-editor
+replaces: "AI: rewrite paragraph 3 formally"
+
+ask     start    Request rewrite   | user A
+job     active   AI job            | relative anchor
+join    active   AI joins as peer  | load state
+gen     active   Generate          | LLM stream
+ops     active   Suggestion ops    | batched 100 ms
+shown   waiting  Suggestion shown  | B's edits intact
+accept  success  Accepted          | replaces ¶3
+
+main: ask job join gen ops shown accept
+gen > ops : user B keeps typing

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" font-family="Segoe UI, Inter, -apple-system, Helvetica, Arial, sans-serif" role="img" aria-label="31 · Long-term Memory Assistant">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b16"/><stop offset="1" stop-color="#062a2a"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".85" cy=".2" r=".6">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#ffffff" opacity=".08"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="card"><rect width="100%" height="100%" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+  <rect width="1280" height="320" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="320" rx="24" fill="url(#dots)"/>
+  <rect width="1280" height="320" rx="24" fill="url(#halo)"/>
+  <g opacity=".55">
+  <line x1="865" y1="59" x2="896" y2="35" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="865" y1="59" x2="914" y2="59" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1013" y1="208" x2="950" y2="227" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1013" y1="208" x2="1002" y2="278" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="914" y1="59" x2="896" y2="35" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="914" y1="59" x2="942" y2="86" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="950" y1="227" x2="917" y2="223" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="950" y1="227" x2="1013" y2="208" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="917" y1="223" x2="950" y2="227" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="917" y1="223" x2="1013" y2="208" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1118" y1="66" x2="1069" y2="146" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1118" y1="66" x2="1088" y2="172" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1069" y1="146" x2="1088" y2="172" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1069" y1="146" x2="1013" y2="208" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1021" y1="289" x2="1002" y2="278" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1021" y1="289" x2="1013" y2="208" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="896" y1="35" x2="914" y2="59" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="896" y1="35" x2="865" y2="59" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1227" y1="135" x2="1118" y2="66" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1227" y1="135" x2="1088" y2="172" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="937" y1="116" x2="942" y2="86" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="937" y1="116" x2="914" y2="59" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1002" y1="278" x2="1021" y2="289" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1002" y1="278" x2="1013" y2="208" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="942" y1="86" x2="937" y2="116" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="942" y1="86" x2="914" y2="59" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1088" y1="172" x2="1069" y2="146" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <line x1="1088" y1="172" x2="1013" y2="208" stroke="url(#acc)" stroke-opacity=".35" stroke-width="1.5"/>
+  <circle cx="865" cy="59" r="7.8" fill="#22d3ee" filter="url(#glow)" opacity=".8"><animate attributeName="opacity" values=".35;1;.35" dur="4.2s" repeatCount="indefinite"/></circle>
+  <circle cx="1013" cy="208" r="4.8" fill="#34d399" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="914" cy="59" r="4.0" fill="#22d3ee" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="950" cy="227" r="7.2" fill="#34d399" filter="url(#glow)" opacity=".8"><animate attributeName="opacity" values=".35;1;.35" dur="4.5s" repeatCount="indefinite"/></circle>
+  <circle cx="917" cy="223" r="3.2" fill="#22d3ee" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="1118" cy="66" r="6.7" fill="#34d399" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="1069" cy="146" r="7.3" fill="#22d3ee" filter="url(#glow)" opacity=".8"><animate attributeName="opacity" values=".35;1;.35" dur="3.8s" repeatCount="indefinite"/></circle>
+  <circle cx="1021" cy="289" r="4.1" fill="#34d399" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="896" cy="35" r="7.0" fill="#22d3ee" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="1227" cy="135" r="6.6" fill="#34d399" filter="url(#glow)" opacity=".8"><animate attributeName="opacity" values=".35;1;.35" dur="2.9s" repeatCount="indefinite"/></circle>
+  <circle cx="937" cy="116" r="6.2" fill="#22d3ee" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="1002" cy="278" r="4.1" fill="#34d399" filter="url(#glow)" opacity=".8"></circle>
+  <circle cx="942" cy="86" r="3.2" fill="#22d3ee" filter="url(#glow)" opacity=".8"><animate attributeName="opacity" values=".35;1;.35" dur="3.2s" repeatCount="indefinite"/></circle>
+  <circle cx="1088" cy="172" r="4.7" fill="#34d399" filter="url(#glow)" opacity=".8"></circle>
+  </g>
+  <text x="64" y="200" font-size="150" font-weight="800" fill="url(#acc)" opacity=".95">31</text>
+  <rect x="268" y="70" width="3" height="190" rx="1.5" fill="url(#acc)" opacity=".6"/>
+  <rect x="300" y="72" width="314" height="30" rx="15" fill="#ffffff" fill-opacity=".06" stroke="url(#acc)" stroke-opacity=".6"/>
+  <text x="314" y="93" font-size="14" font-weight="700" letter-spacing="2" fill="#34d399">RAG PATTERNS · SYSTEM DESIGN</text>
+  <text x="300" y="168" font-size="54" font-weight="800" fill="#f8fafc">Long-term Memory Assistant</text>
+  <text x="300" y="214" font-size="22" fill="#a9b4c8">Memory RAG (read + write + forget)</text>
+  <rect x="0" y="314" width="1280" height="6" fill="url(#acc)" opacity=".9"/>
+  </g>
+</svg>

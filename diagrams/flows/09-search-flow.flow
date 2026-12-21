@@ -1,0 +1,15 @@
+title: Search flow
+page: 09-ai-semantic-search-recommendations
+replaces: q="comfy shoes standing all day under 3k"
+
+query     start     Search query          | natural language
+cache     decision  Parsed query cached?
+retrieve  active    Retrieve              | ANN + BM25 with filters
+rank      active    Rank                  | candidates + user features
+results   success   Results               | top 48 · log impression
+parse     active    Parse query           | small LLM: filters + rewrite
+
+main: query cache retrieve rank results
+cache > retrieve : hit
+cache > parse : miss
+parse > retrieve : cache 1 day

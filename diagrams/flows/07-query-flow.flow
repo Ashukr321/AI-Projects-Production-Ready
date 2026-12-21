@@ -1,0 +1,14 @@
+title: Question to answer
+page: 07-ai-analytics-copilot
+replaces: "top 5 products by revenue this month"
+
+q         start     Question           | plain English
+schema    active    Retrieve schema    | relevant tables
+gen       active    Generate query     | LLM
+validate  decision  Validate           | permissions + EXPLAIN
+run       active    Run on replica     | 15 s · 10k rows
+narrate   active    Chart + narrative  | LLM
+answer    success   Answer             | SQL, table, chart
+
+main: q schema gen validate run narrate answer
+validate > gen : invalid · repair (max 2) [dashed]

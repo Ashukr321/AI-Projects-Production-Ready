@@ -1,0 +1,9 @@
+title: Practice loop
+page: 13-ai-personalized-tutor
+replaces: Student->>API: next question
+center: Practice loop
+
+step: Pick next item  | due reviews + weak concepts
+step: Answer          | question from the bank
+step: Grade           | exact match or rubric LLM
+step: Update mastery  | schedule next review

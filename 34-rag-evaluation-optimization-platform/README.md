@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/34.svg" alt="34 · RAGOps Platform" width="100%"></p>
+
 # 34 · RAGOps — RAG Evaluation & Optimization Platform — Senior System Design
 
 > **RAG pattern: RAG about RAG.** Every team building RAG asks the same questions: "Is my chunking good? Did the new embedding model help? Why did this answer hallucinate?" This platform takes a team's RAG pipeline config and test questions, runs **experiments** (chunk size × embedding model × retriever × reranker × prompt), scores retrieval and answers, and recommends the best configuration, then monitors it in production.

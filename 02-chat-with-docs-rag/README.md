@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/02.svg" alt="02 · Chat With Your Docs (RAG)" width="100%"></p>
+
 # 02 · Chat With Your Docs (RAG) — System Design
 
 ## 1. Problem
@@ -60,6 +62,15 @@ flowchart TB
 | Chat service | Builds the conversation context, rewrites the query, assembles the prompt, streams the answer, saves the message with citations |
 
 ## 6. Query flow
+<!-- archify:02-query-flow -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/02-query-flow-dark.svg">
+  <img src="../diagrams/svg/02-query-flow-light.svg" alt="Query flow: Question sent → Rewrite query → Hybrid retrieval → Merge + rerank → Generate answer → Stream + save">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```mermaid
 sequenceDiagram
   C->>Chat: POST /chats/:id/messages (SSE)
@@ -76,6 +87,9 @@ sequenceDiagram
   Chat-->>C: SSE tokens, then citations
   Chat->>DB: save message + chunk ids
 ```
+
+</details>
+<!-- /archify:02-query-flow -->
 
 ## 7. Deep dives
 **Chunking strategy**

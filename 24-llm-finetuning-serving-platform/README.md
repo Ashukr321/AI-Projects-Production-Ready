@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/24.svg" alt="24 · LLM Fine-tuning &amp; Serving Platform" width="100%"></p>
+
 # 24 · LLM Fine-tuning & Model Serving Platform (MLOps) — Senior System Design
 
 > **Senior tier.** An internal or SaaS platform where teams bring data, fine-tune open-weight models (LoRA adapters), evaluate them, and deploy them behind an autoscaling inference endpoint, sharing an expensive GPU fleet. The hard problems are **GPU scheduling and utilization**, **serving many fine-tuned variants cheaply**, and **safe model rollouts**.
@@ -60,6 +62,15 @@ flowchart TB
 | Autoscaler | Scales on queue depth and KV-cache use, not CPU. Pre-warms ahead of predictable daily peaks |
 
 ## 6. Critical flow: fine-tune → eval → canary
+<!-- archify:24-finetune-flow -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/24-finetune-flow-dark.svg">
+  <img src="../diagrams/svg/24-finetune-flow-light.svg" alt="Fine-tune → eval → canary: Fine-tune job → GPUs scheduled → Train → Register adapter → Eval → Canary 5% → Ramp up">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```mermaid
 sequenceDiagram
   Team->>JobSvc: fine-tune(base, dataset@v3, config)
@@ -73,6 +84,9 @@ sequenceDiagram
   Deploy->>Router: split traffic v6:95 / v7:5
   Deploy->>Deploy: watch quality + latency metrics → ramp or auto-rollback
 ```
+
+</details>
+<!-- /archify:24-finetune-flow -->
 
 ## 7. Deep dives
 1. **Utilization vs latency.** Inference needs headroom and training wants every free GPU. Batch training fills idle inference capacity at night and is preempted during peaks, with checkpointing making preemption cheap.

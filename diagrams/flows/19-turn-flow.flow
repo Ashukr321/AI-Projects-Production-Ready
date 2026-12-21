@@ -1,0 +1,13 @@
+title: One turn with interruption
+page: 19-realtime-voice-ai-agent
+replaces: audio frames (20ms)
+
+audio  start     Caller speaks    | 20 ms frames
+stt    active    Streaming STT    | partials
+eot    decision  End of turn?     | VAD + semantic
+llm    active    Speculative LLM  | tokens
+tts    active    Stream TTS       | sentence chunks
+barge  decision  Barge-in         | talks over agent
+stop   success   Stop + truncate  | keep heard text
+
+main: audio stt eot llm tts barge stop

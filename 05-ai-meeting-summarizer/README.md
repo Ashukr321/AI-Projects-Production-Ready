@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/05.svg" alt="05 · AI Meeting Summarizer" width="100%"></p>
+
 # 05 · AI Meeting / Video Summarizer — System Design
 
 ## 1. Problem
@@ -60,6 +62,15 @@ flowchart LR
 | RAG service | Reuses the project 02 design to chat over transcript chunks |
 
 ## 6. Pipeline flow
+<!-- archify:05-pipeline-flow -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/05-pipeline-flow-dark.svg">
+  <img src="../diagrams/svg/05-pipeline-flow-light.svg" alt="Pipeline flow: Upload → Object created → Extract audio → Transcribe → Summarize ∥ embed → Done">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```mermaid
 sequenceDiagram
   Client->>API: presign
@@ -76,6 +87,9 @@ sequenceDiagram
   end
   Orchestrator-->>Client: SSE progress → done
 ```
+
+</details>
+<!-- /archify:05-pipeline-flow -->
 
 ## 7. Deep dives
 **Map-reduce summarization (long context)**

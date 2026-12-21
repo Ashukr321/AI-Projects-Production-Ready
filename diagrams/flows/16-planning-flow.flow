@@ -1,0 +1,14 @@
+title: Planning flow
+page: 16-ai-travel-planner-agent
+replaces: "5 days Japan, $2k, food+temples"
+
+prefs     start     Preferences       | from chat
+research  active    Research          | tools · budget 30 calls
+draft     active    Draft itinerary   | JSON
+check     decision  Validate          | constraint checker
+stream    success   Stream itinerary  | day-by-day + map pins
+repair    active    Repair            | fix violations
+
+main: prefs research draft check stream
+check > repair : violations
+repair > check : max 2

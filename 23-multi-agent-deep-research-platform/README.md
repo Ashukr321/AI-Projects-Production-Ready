@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/banners/23.svg" alt="23 · Multi-Agent Deep Research Platform" width="100%"></p>
+
 # 23 · Multi-Agent Deep Research Platform — Senior System Design
 
 > **Senior tier.** A user asks a hard question ("Compare the EV battery supply chain risk of 5 automakers, with sources"). A **lead agent** plans the research, launches **dozens of parallel sub-agents** that search, crawl and read hundreds of sources over 10–60 minutes, then writes a cited report in which every claim is checked against its source. The hard problems are orchestrating long-running agent trees, controlling cost, and trustworthy citations.
@@ -57,6 +59,15 @@ flowchart TB
 | Crawler | Per-domain rate limits, robots.txt, a headless browser only when needed, content extraction, a shared cache keyed by URL + time window |
 
 ## 6. Critical flow
+<!-- archify:23-research-flow -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/23-research-flow-dark.svg">
+  <img src="../diagrams/svg/23-research-flow-light.svg" alt="Research job: Submit question → Plan → Fan out → Collect evidence → Gaps? → Verify citations → Final report">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```mermaid
 sequenceDiagram
   User->>API: question + budget (30 min, $X)
@@ -75,6 +86,9 @@ sequenceDiagram
   Lead->>ReportStore: final report
   Workflow-->>User: done
 ```
+
+</details>
+<!-- /archify:23-research-flow -->
 
 ## 7. Deep dives
 1. **Context discipline.** The main reason multi-agent systems fail is that the lead's context fills with junk. Sub-agents return only structured findings (~500 tokens each), and the lead never reads raw pages. This is also why splitting work across agents scales.
