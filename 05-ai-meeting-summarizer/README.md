@@ -118,3 +118,14 @@ sequenceDiagram
 | Direct-to-storage upload | Upload through the API | The API stays small. No 2 GB requests tying up Node processes |
 | Event-driven DAG | One long job | Stages retry independently and scale per resource type |
 | STT API | Self-hosted Whisper on GPUs | No GPU operations to run. Self-hosting becomes cheaper above ~50k hours/month |
+
+## Real-world use cases
+- Sales call notes and CRM updates
+- Daily standups and project meetings: decisions and action items
+- Lecture recordings → notes and quizzes
+- Podcast and YouTube creators: show notes and chapters
+
+## How to implement it for real
+- Data: your own meetings (with everyone's consent), Creative-Commons-licensed lectures or podcasts, or a public meeting corpus such as AMI
+- MVP: presigned upload → ffmpeg → STT → map-reduce summary → action items with timestamps
+- Show it off: a 1-hour recording processed end-to-end with a progress bar and a synced transcript

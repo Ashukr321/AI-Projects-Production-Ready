@@ -123,3 +123,14 @@ sequenceDiagram
 | Code orchestrator | An LLM "manager agent" | Predictable, testable and cheaper. The LLMs do language, the code does control |
 | Redis for live state | In-memory | Survives node restarts and allows horizontal scaling |
 | Parallel evaluate + next question | Sequential | Hides about 1 s of latency, at the cost of occasionally throwing away a draft |
+
+## Real-world use cases
+- Placement-prep platforms for students
+- Bootcamps running mock interviews at scale
+- HR pre-screening rounds (with candidate consent)
+- Self-practice for your own job switch
+
+## How to implement it for real
+- Data: write your own question bank and rubrics (DSA, MERN, system design, behavioral)
+- MVP: text interview with interviewer + evaluator agents, rubric scores, final report
+- Show it off: use it for your own prep and show progress across sessions

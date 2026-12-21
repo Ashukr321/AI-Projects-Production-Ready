@@ -93,3 +93,14 @@ sequenceDiagram
 | ClickHouse | MongoDB / Postgres | Billions of rows of aggregations in milliseconds, with columnar compression |
 | SDK wrapper | Proxy gateway | No extra network hop and no single point of failure in the customer's request path |
 | Stream in the middle | Direct DB writes | Absorbs spikes, allows replay and adding new consumers |
+
+## Real-world use cases
+- Any team shipping LLM features that needs cost and quality visibility
+- Startups controlling their AI spend per feature or customer
+- Prompt engineers comparing prompt versions with evals
+- Platform teams standardizing LLM usage
+
+## How to implement it for real
+- Data: your own projects 01–03, instrumented with your SDK
+- MVP: Node SDK wrapper → ingest API → ClickHouse (or Mongo at first) → cost/latency dashboard + prompt registry
+- Show it off: a dashboard of real traffic from your own apps, including a caught regression

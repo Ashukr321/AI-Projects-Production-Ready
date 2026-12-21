@@ -106,3 +106,14 @@ sequenceDiagram
 | Cascade | LLM on everything | 100× cheaper with lower latency. The LLM only sees the hard cases |
 | Hide while reviewing | Block or allow immediately | Balances user experience and safety for uncertain items |
 | Policy as data | Policy in code | Trust & Safety teams can iterate without engineers |
+
+## Real-world use cases
+- Social and community apps: comments, posts, DMs
+- Marketplaces: scam listings and fake products
+- Dating apps: harassment and explicit content
+- Gaming chat and live-stream comments
+
+## How to implement it for real
+- Data: public toxicity datasets (e.g. the Jigsaw toxic comment dataset on Kaggle) plus your own forum app
+- MVP: /moderate API with L1 rules → classifier → LLM judge, review queue UI, per-category thresholds
+- Show it off: a cost and latency breakdown per layer, and a precision/recall table per category

@@ -104,3 +104,14 @@ sequenceDiagram
 | Retrieve schema per question | Whole schema in the prompt | Large schemas don't fit, and more noise means worse queries |
 | Validate the parsed query | Trust a read-only DB user alone | Defense in depth, and EXPLAIN catches expensive queries |
 | Semantic metric layer | Pure LLM generation | Consistent definitions across users |
+
+## Real-world use cases
+- SME owners asking sales questions without SQL
+- E-commerce sellers analysing orders, returns and ads
+- Operations teams: delivery delays, inventory levels
+- Internal BI teams reducing ad-hoc report requests
+
+## How to implement it for real
+- Data: MongoDB Atlas sample datasets (e.g. sample_analytics, sample_supplies) or the Northwind / Pagila sample databases
+- MVP: question → validated read-only aggregation → table + chart + explanation; saved dashboards
+- Show it off: a 30-question benchmark with execution accuracy, and a demo of a blocked write query

@@ -111,3 +111,14 @@ sequenceDiagram
 | Per-file fan-out | One prompt for the whole PR | Fits context limits, runs in parallel, and failures are isolated |
 | One batched review | One comment per finding | Avoids GitHub secondary rate limits and notification spam |
 | Confidence threshold | Post everything | Developers mute noisy bots |
+
+## Real-world use cases
+- Engineering teams wanting a first-pass review on every PR
+- Open-source maintainers triaging outside contributions
+- Bootcamps and colleges reviewing student assignments at scale
+- Security teams flagging risky patterns (SQL injection, secrets)
+
+## How to implement it for real
+- Data: your own GitHub repos plus a test repo with planted bugs
+- MVP: GitHub App → webhook → queue → per-file review → one PR review with inline comments
+- Show it off: measure precision on 30 seeded bugs and post the 👍 rate dashboard

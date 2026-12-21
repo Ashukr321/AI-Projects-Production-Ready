@@ -96,3 +96,14 @@ sequenceDiagram
 | LLM offline for enrichment | LLM per request | Latency and cost at 600 QPS |
 | Hybrid retrieval | Vector-only | Exact SKU, brand and model-number matches matter in e-commerce |
 | Formula ranker first | Machine-learning ranker on day 1 | Ship first, collect data, then train |
+
+## Real-world use cases
+- E-commerce search ("shoes for standing all day under 3k")
+- Food delivery menu search and dish recommendations
+- Real-estate and job listings search
+- Content platforms: similar articles or videos
+
+## How to implement it for real
+- Data: public e-commerce product datasets (Kaggle has Flipkart and Amazon product subsets)
+- MVP: LLM product enrichment offline, hybrid search with filters, similar-items rail, click logging
+- Show it off: a side-by-side comparison of keyword search vs your search on 20 natural-language queries

@@ -1,6 +1,6 @@
 # AI Projects – Production Ready (System Design Edition)
 
-Sixteen AI products for a MERN developer, each written as a **system design**: requirements, capacity estimation, high-level architecture, request flows, deep dives, data model, scaling, reliability, security and trade-offs. They go from easiest to hardest, and later designs reuse earlier ones.
+Thirty-four AI products for a MERN developer, each written as a **system design**: requirements, capacity estimation, high-level architecture, request flows, deep dives, data model, scaling, reliability, security and trade-offs. They go from easiest to hardest, and later designs reuse earlier ones.
 
 | # | Project | Core system-design topics |
 |---|---|---|
@@ -20,6 +20,46 @@ Sixteen AI products for a MERN developer, each written as a **system design**: r
 | 14 | [Workflow Automation Builder](14-ai-workflow-automation-builder/README.md) | Durable execution engine, event sourcing, multi-tenant fairness |
 | 15 | [LLM Observability Platform](15-llm-observability-platform/README.md) | Write-heavy ingestion, streams, columnar analytics, prompt release gating |
 | 16 | [AI Travel Planner Agent](16-ai-travel-planner-agent/README.md) | Multi-tool agent, third-party API budgets + caching, constraint checking |
+
+### Senior / Staff tier (17–24)
+These go beyond "build the feature". Each one is designed the way a senior or staff engineer is expected to reason about it in interviews and design reviews:
+- **SLOs** with numbers, and a **latency or cost budget** broken down per stage.
+- **Control plane vs data plane**, multi-region and tenancy.
+- **Failure-mode tables** (failure → detection → mitigation).
+- A **v1 → v3 evolution path**: what to build first and why.
+- **Key decisions with the rejected alternative**.
+- **Questions a senior interviewer will ask**.
+
+| # | Project | Hardest problems |
+|---|---|---|
+| 17 | [Enterprise Knowledge Platform](17-enterprise-knowledge-platform/README.md) | Permission-aware retrieval across 10+ SaaS sources, ACL freshness, 5B-vector index migration, data residency |
+| 18 | [Company-wide AI Inference Gateway](18-ai-inference-gateway/README.md) | 20k RPS streaming proxy, ≤15 ms overhead, multi-provider failover, distributed quotas, semantic cache |
+| 19 | [Real-time Voice AI Agent](19-realtime-voice-ai-agent/README.md) | Sub-900 ms voice-to-voice latency budget, barge-in, stateful call actors, phone-line failover, PCI |
+| 20 | [Autonomous Coding Agent Platform](20-autonomous-coding-agent-platform/README.md) | microVM sandboxes for untrusted code, durable hour-long agents, egress/secret isolation, cost control |
+| 21 | [Real-time Fraud & Risk Platform](21-realtime-fraud-detection/README.md) | 50 ms scoring at 30k TPS, streaming features, training/serving skew, label delay, LLM investigator |
+| 22 | [Collaborative AI Document Editor](22-collaborative-ai-document-editor/README.md) | CRDTs, AI as a concurrent peer, stale-context suggestions, hot docs, split-brain fencing |
+| 23 | [Multi-Agent Deep Research Platform](23-multi-agent-deep-research-platform/README.md) | Durable agent trees, fan-out budgets, context discipline, entailment-checked citations |
+| 24 | [LLM Fine-tuning & Serving Platform](24-llm-finetuning-serving-platform/README.md) | GPU scheduling + preemption, multi-LoRA serving economics, eval-gated canary rollouts, lineage |
+
+### RAG tier (25–34): one RAG pattern per project
+Project 02 is basic RAG. Each of these is a different production RAG pattern, at senior depth, in a real industry:
+
+| # | Project | RAG pattern | Real industry |
+|---|---|---|---|
+| 25 | [Legal Research Assistant](25-agentic-rag-legal-research/README.md) | **Agentic / multi-hop RAG** + citation graph | Law firms, compliance |
+| 26 | [Company & Market Intelligence](26-graphrag-company-intelligence/README.md) | **GraphRAG** (knowledge graph + communities) | VC/PE, supply chain, KYC |
+| 27 | [Field Technician Assistant](27-multimodal-rag-technical-manuals/README.md) | **Multimodal RAG** (tables, diagrams, photos) | Field service, manufacturing |
+| 28 | [Codebase Assistant](28-code-rag-codebase-assistant/README.md) | **Code RAG** (AST chunks + symbol graph) | Engineering orgs |
+| 29 | [Financial News Copilot](29-realtime-rag-financial-news/README.md) | **Streaming, time-aware RAG** | Brokerages, fintech |
+| 30 | [Lecture Video Search](30-video-rag-lecture-search/README.md) | **Video RAG** (speech + on-screen + timestamps) | Ed-tech, media |
+| 31 | [Long-term Memory Assistant](31-long-term-memory-assistant/README.md) | **Memory RAG** (read + write + forget) | Personal assistants, CRM |
+| 32 | [Clinical Guidelines Assistant](32-clinical-guidelines-rag/README.md) | **High-assurance RAG** (abstain, verify, audit) | Hospitals, pharma, insurance |
+| 33 | [Citizen Services Helpdesk](33-multilingual-rag-citizen-services/README.md) | **Multilingual / cross-lingual RAG** (Indian languages, WhatsApp) | Government, Bharat fintech |
+| 34 | [RAGOps Platform](34-rag-evaluation-optimization-platform/README.md) | **RAG evaluation & optimization** | Any company running RAG |
+
+### Every project ends with
+- **Real-world use cases:** the actual businesses and apps where this system is used.
+- **How to implement it for real:** public datasets and free APIs to start with, a buildable MVP scope, and what to demo to recruiters.
 
 ---
 
@@ -76,6 +116,24 @@ flowchart LR
 | 14 Workflow Builder | NL→workflow, AI step nodes | AI step nodes (user's choice per step) |
 | 15 LLM Observability | Judge models for evals | Judge models for evals (and both are *traced*) |
 | 16 Travel Planner | Agent planning + tool calling | — (optional fallback) |
+| 17 Knowledge Platform | Query rewrite, answers, rerank | Chunk embeddings |
+| 18 Inference Gateway | Routed provider | Routed provider (+ self-hosted models) |
+| 19 Voice Agent | Conversation LLM + tool calling | Streaming STT / TTS (or dedicated speech vendors) |
+| 20 Coding Agent | Agent loop (strong model edits, fast model explores) | Code embeddings, fallback |
+| 21 Fraud Platform | LLM investigator copilot (offline only) | Embeddings for case similarity |
+| 22 AI Doc Editor | Rewrite / continue / doc-wide edits | Fallback |
+| 23 Deep Research | Lead agent (strong), sub-agents (fast), verifier | Evidence embeddings |
+| 24 Fine-tuning Platform | LLM-as-judge evals | Judge models; serves *open-weight* models itself |
+| 25 Legal Research | Research agent, memo writer | Chunk embeddings |
+| 26 GraphRAG | Entity/relation extraction, community summaries, answers | Embeddings |
+| 27 Multimodal Manuals | Vision captions + multimodal answers | Text embeddings (image embeddings via a CLIP-style model) |
+| 28 Code RAG | Answers, module summaries | Code embeddings |
+| 29 Financial News | Time-aware answers, compliance check | Streaming embeddings |
+| 30 Video RAG | Vision captions, chapters, answers | Transcription, embeddings |
+| 31 Memory Assistant | Memory extraction + reconciliation, chat | Memory embeddings |
+| 32 Clinical RAG | Quote-first answers, verifier | Embeddings |
+| 33 Multilingual RAG | Answers in Indian languages | Multilingual embeddings (Indic STT/TTS from specialised providers) |
+| 34 RAGOps | Judge models | Judge models (different family than the generator) |
 
 **Accounts and keys (you do this once)**
 1. Create an Anthropic Console account at console.anthropic.com. Add billing, create an API key and set a monthly spend limit.
@@ -88,4 +146,4 @@ flowchart LR
 4. Use separate keys for dev and prod, so you can rotate or revoke them independently.
 
 ## Suggested order
-01 → 02 → 03 covers the core of most AI-engineering interviews: structured output, RAG and agents. Then 04–06 add distributed-systems depth. 07–16 are each built around one classic system-design topic, so pick the ones that match the roles you're targeting.
+01 → 02 → 03 covers the core of most AI-engineering interviews: structured output, RAG and agents. Then 04–06 add distributed-systems depth. 07–16 are each built around one classic system-design topic, so pick the ones that match the roles you're targeting. For senior roles, go deep on one or two of 17–24 rather than wide across many.

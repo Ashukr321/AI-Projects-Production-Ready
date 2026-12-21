@@ -96,3 +96,14 @@ sequenceDiagram
 | Push + delta sync | Polling | Lower latency, and far fewer API calls |
 | Drafts only | Auto-reply | Trust. One wrong auto-email loses the user |
 | Don't store bodies | Store everything | Smaller breach impact and an easier compliance story |
+
+## Real-world use cases
+- Founders and salespeople with heavy inboxes
+- Shared support inboxes needing triage
+- Recruiters handling candidate emails
+- Executive assistants drafting replies
+
+## How to implement it for real
+- API: the Gmail API in testing mode with your own account (no verification needed for test users)
+- MVP: push notifications → delta sync → triage labels → drafts in your style, never auto-send
+- Show it off: a daily digest of your real inbox, and metrics on triage accuracy after a week

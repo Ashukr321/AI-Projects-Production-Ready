@@ -97,3 +97,14 @@ sequenceDiagram
 | Vision LLM | Classic OCR + templates | Works on unseen layouts with no per-vendor setup |
 | Code validation gate | Trust the LLM's confidence | LLM confidence is poorly calibrated. Arithmetic checks are exact |
 | Human-in-the-loop | Fully automatic | Finance requires correctness. Review is how accuracy is earned |
+
+## Real-world use cases
+- Expense management and employee reimbursements
+- CA and bookkeeping firms processing client invoices (GST fields)
+- Accounts-payable automation for SMEs
+- Personal finance apps scanning receipts
+
+## How to implement it for real
+- Data: public receipt datasets (e.g. SROIE) plus your own bills and generated sample invoices
+- MVP: upload/email → vision extraction → arithmetic validation → review UI → CSV export
+- Show it off: field-level accuracy on 100 documents, and auto-approve rate vs review rate

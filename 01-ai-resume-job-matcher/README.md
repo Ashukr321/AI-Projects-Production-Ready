@@ -118,3 +118,14 @@ sequenceDiagram
 | Async queue + SSE | Synchronous request | LLM calls take 10–30 s. A synchronous request would tie up connections and time out at the load balancer |
 | Score in code | Score from the LLM | Explainable and stable |
 | Embedding match | Exact string match | Handles synonyms and spelling variants |
+
+## Real-world use cases
+- Job portals and ATS tools: auto-screen and rank applicants for a role
+- College placement cells: match student resumes to campus drives
+- Recruitment agencies: shortlist candidates and explain why
+- Career coaching apps: resume tailoring for each application
+
+## How to implement it for real
+- Data: public resume and job-posting datasets on Kaggle, plus your own resume against real job descriptions
+- MVP: upload resume + paste JD → score, skill gaps, rewritten bullets; history page
+- Show it off: run it on 20 real JDs you're applying to and track your interview call rate

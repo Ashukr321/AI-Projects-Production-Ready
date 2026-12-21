@@ -102,3 +102,14 @@ sequenceDiagram
 | Pre-generated, verified bank | Generate questions live | Correctness, cost and latency |
 | Socratic state machine | "Don't give answers" in the prompt | Prompts leak under pressure. State enforces the policy |
 | Simple knowledge tracing | Deep learning models | Interpretable and works with little data |
+
+## Real-world use cases
+- Coaching institutes (JEE/NEET/UPSC) generating practice sets
+- College LMS add-on: quizzes from lecture notes
+- Corporate training and compliance learning
+- Language learning with spaced repetition
+
+## How to implement it for real
+- Data: openly licensed textbooks (e.g. OpenStax) or public NCERT textbooks for school subjects
+- MVP: upload chapter → concepts → verified question bank → practice with spaced repetition → mastery view
+- Show it off: the generator-verifier discard rate, and a student mastery chart over a week

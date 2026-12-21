@@ -95,3 +95,14 @@ sequenceDiagram
 | Phased orchestrator | A free-running agent | Bounded cost and latency, and outcomes are testable |
 | Code constraint checker | Trust the LLM's itinerary | Feasibility errors (closed museums, 3-hour transfers) ruin trust |
 | Deep-link booking | In-app checkout | No payment or PCI scope, and no liability for bookings |
+
+## Real-world use cases
+- Travel agencies creating itineraries faster
+- Online travel apps: AI trip-planning feature
+- Corporate travel desks
+- Tourism boards promoting local experiences
+
+## How to implement it for real
+- APIs: OpenStreetMap / Nominatim and OSRM for places and routes, Open-Meteo for weather (free), Amadeus Self-Service test APIs for flights and hotels
+- MVP: chat → preferences → tool research → itinerary JSON → code constraint check → map view
+- Show it off: an itinerary where the checker caught and fixed a closed attraction or an impossible transfer

@@ -88,3 +88,14 @@ sequenceDiagram
 | Few-shot from past posts | Fine-tuning per brand | Instant, cheap, and improves as data grows |
 | DB poll + delayed queue | Cron per post | Scales to millions of schedules. The DB stays the source of truth |
 | Retry only on proven failure | Always retry | Duplicate public posts are worse than a late one |
+
+## Real-world use cases
+- Digital marketing agencies managing many brands
+- D2C brands and startups posting daily
+- Creators repurposing one idea across platforms
+- Personal-brand building on LinkedIn
+
+## How to implement it for real
+- APIs: platforms with open posting APIs for the demo (e.g. Bluesky or Mastodon). LinkedIn and X need app approval, so mock those first
+- MVP: brand kit, multi-variant generation, calendar, scheduler with exactly-once publishing
+- Show it off: schedule 50 posts in the same minute and prove none were double-posted

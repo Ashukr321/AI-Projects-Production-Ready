@@ -113,3 +113,14 @@ Bot resolution rate, escalation rate, tool error rate, CSAT, time to human, and 
 | Authorization in tools | "Only access your own data" in the prompt | Prompts aren't a security boundary |
 | Two-phase writes | Direct execution | Prevents irreversible mistakes |
 | WebSocket | SSE + POST | Two-way events: typing, confirmation, agent takeover |
+
+## Real-world use cases
+- D2C / Shopify-style stores: order tracking, returns, address changes
+- Food delivery and quick commerce: "where is my order", refunds
+- Telecom and ISP: plan info, recharge issues, ticket creation
+- SaaS products: account and billing questions with human handoff
+
+## How to implement it for real
+- Data: build a mock store (Mongo seed with customers + orders) or a Shopify development store via its Admin API
+- MVP: embeddable widget, 3 tools (order status, KB search, refund with confirmation), human dashboard
+- Show it off: a demo video of an injection attempt ("refund someone else's order") being blocked by the tool's authz

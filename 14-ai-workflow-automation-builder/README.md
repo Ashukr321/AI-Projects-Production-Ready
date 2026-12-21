@@ -94,3 +94,14 @@ sequenceDiagram
 | Event-sourced engine | Mutable run row | Crash recovery, replay, full audit |
 | NL generates an editable DAG | The LLM runs the workflow live as an agent | Predictable, testable and cheap. The LLM designs, the engine executes |
 | Build the engine | Temporal / Inngest | Build to learn, buy for production speed. Both are valid answers to discuss |
+
+## Real-world use cases
+- SME ops: lead from form → enrich with AI → CRM → Slack alert
+- Support: classify incoming tickets and route them
+- HR: summarize applications and schedule interviews
+- Finance: invoice email → extract → spreadsheet
+
+## How to implement it for real
+- Connectors: webhooks, Slack, Google Sheets and email (each has free developer APIs)
+- MVP: React Flow editor, durable engine with event log, 5 connectors, an AI step node, run history
+- Show it off: kill a worker mid-run and show the workflow resuming without duplicate side effects

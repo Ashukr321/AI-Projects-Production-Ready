@@ -125,3 +125,14 @@ sequenceDiagram
 | Atlas Vector Search | Separate vector DB | One datastore and simpler ops at this scale. Move out if vectors exceed what the cluster handles |
 | Rerank step | No rerank | +100–200 ms, but noticeably better precision |
 | SSE | WebSocket | One-way streaming is enough, and SSE is simpler behind load balancers |
+
+## Real-world use cases
+- Company HR / policy assistant (leave policy, reimbursements)
+- Product help center that answers from your docs with citations
+- Students chatting with notes, textbooks and previous-year papers
+- Sales teams querying proposals and case studies
+
+## How to implement it for real
+- Data: open-source documentation (e.g. React, Express or MongoDB docs; check each license) or your college notes
+- MVP: workspaces, PDF/URL upload, streaming answers with [n] citations, "not found" behavior
+- Show it off: a public demo over a popular library's docs, plus a small retrieval eval table
